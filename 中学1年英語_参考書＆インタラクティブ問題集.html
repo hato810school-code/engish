@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>中学1年英語 参考書＆インタラクティブ問題集</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Semantic extensions harmonized with Haven */
+      --positive: #3f6645;
+      --positive-container: #e3ebe2;
+      --on-positive-container: #27422c;
+      --warning: #8f5c1a;
+      --warning-container: #f3ece0;
+      --on-warning-container: #57370d;
+      --error-container: #f7e6e4;
+      --on-error-container: #6b221a;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts (Noto Sans JP first for Japanese text) */
+      --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans JP', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans JP', 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Focus */
+      --focus: var(--primary);
+      --focus-ring: 0 0 0 3px var(--primary-container);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Header & Overview */
+    .top-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .display-title strong {
+      font-weight: 600;
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Key Figures Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .stat-card {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--primary-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Toolbar: mode & filter controls */
+    .toolbar-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-ghost {
+      color: var(--error);
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background: var(--on-error-container);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Main Asymmetric Workspace Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      width: 100%;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar Navigation */
+    .chapter-sidebar {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-nav-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-nav-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .chapter-nav-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .chapter-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chapter-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .chapter-nav-btn.is-active .chapter-code {
+      color: var(--on-primary-container);
+    }
+
+    .chapter-title-nav {
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .tag-slate {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Main Chapter Content */
+    .main-workspace {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .chapter-header {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .chapter-heading strong {
+      font-weight: 600;
+    }
+
+    .cando-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Reference Section */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ref-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .ref-subgroup {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ref-subgroup + .ref-subgroup {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .ref-subtitle {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .pattern-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pattern-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    .pattern-en {
+      font-family: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .pattern-ja {
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .pattern-note {
+      font-size: 0.88rem;
+      color: var(--secondary);
+    }
+
+    /* Haven Table (no vertical lines, hairline rows) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .ref-table th,
+    .ref-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .ref-table tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+
+    .callout-sage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .callout-title {
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .example-steps {
+      display: grid;
+      gap: var(--space-xs);
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Reading Passage Box */
+    .reading-passage-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .reading-en {
+      font-family: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .reading-vocab {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card.is-correct {
+      border-color: var(--secondary);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--error);
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-number {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      font-size: var(--label-size);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .bookmark-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .bookmark-btn.is-bookmarked {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-weight: 500;
+      font-size: 1.02rem;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .question-sentence {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-family: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .hint-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hint-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+
+    /* Choice Options */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .choice-btn.is-choice-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-choice-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Scramble (Word Reordering) */
+    .scramble-area {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .scramble-tray {
+      min-height: 54px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .scramble-placeholder {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      padding: var(--space-xs);
+    }
+
+    .scramble-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .word-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      font-family: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .word-chip-placed {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .scramble-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Text Input (Fill-in-the-blank) */
+    .fill-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .input-field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Gentle Post-Answer Explanation */
+    .feedback-area {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .feedback-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .feedback-banner.is-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .feedback-banner.is-retry {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .feedback-status-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+    }
+
+    .feedback-body {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    .feedback-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .feedback-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .feedback-text {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .answer-highlight {
+      font-family: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Chapter Footer Nav */
+    .chapter-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    /* Empty filter state */
+    .empty-state {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .status-toast {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stat-card-wide {
+        grid-column: 1 / -1;
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .toolbar-bar {
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-meta-row">
+        <span class="kicker-label">中学1年英語・基礎からテスト対策まで</span>
+        <span id="save-status" class="status-toast" aria-live="polite"></span>
+      </div>
+      <h1 class="display-title">中1英語 <strong>参考書＆問題集</strong></h1>
+      <p class="caption-sage">
+        単元ごとの「わかりやすい文法ガイド」と「実戦問題」を1つにまとめました。問題を解いたあとには、つまずきやすいポイントをやさしく丁寧に解説します。
+      </p>
+
+      <div class="stats-grid" aria-label="学習の進捗サマリー">
+        <div class="panel stat-card stat-card-wide">
+          <span class="kicker-label">全体の学習進捗</span>
+          <div id="stat-progress" class="stat-value">0 / 32 問</div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="stat-progress-bar" class="progress-fill"></div>
+          </div>
+          <span id="stat-progress-caption" class="caption-sage">まずはUnit 1の参考書を読んで、最初の1問に答えてみましょう。</span>
+        </div>
+        <div class="panel stat-card">
+          <span class="kicker-label">正答率（解答済み）</span>
+          <div id="stat-accuracy" class="stat-value">—</div>
+          <span id="stat-accuracy-caption" class="caption-sage">解答すると自動で計算されます</span>
+        </div>
+        <div class="panel stat-card">
+          <span class="kicker-label">要復習・ブックマーク</span>
+          <div id="stat-review" class="stat-value">0 問</div>
+          <span id="stat-review-caption" class="caption-sage">間違えた問題や印をつけた問題</span>
+        </div>
+      </div>
+
+      <div class="toolbar-bar">
+        <div class="control-group">
+          <span class="kicker-label">表示モード</span>
+          <div class="pill-row" role="group" aria-label="表示モード切替">
+            <button type="button" id="mode-both" class="btn btn-sm btn-active" onclick="setViewMode('both')">参考書＋問題集</button>
+            <button type="button" id="mode-ref" class="btn btn-sm" onclick="setViewMode('ref')">参考書のみ</button>
+            <button type="button" id="mode-quiz" class="btn btn-sm" onclick="setViewMode('quiz')">演習に集中</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="kicker-label">問題の絞り込み</span>
+          <div class="pill-row" role="group" aria-label="問題フィルター">
+            <button type="button" id="filter-all" class="btn btn-sm btn-active" onclick="setFilter('all')">すべて</button>
+            <button type="button" id="filter-unanswered" class="btn btn-sm" onclick="setFilter('unanswered')">未解答</button>
+            <button type="button" id="filter-review" class="btn btn-sm" onclick="setFilter('review')">要復習</button>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-sm" onclick="exportProgressCsv()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            学習記録CSV
+          </button>
+          <button type="button" id="reset-all-btn" class="btn btn-sm btn-danger-ghost" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            記録をリセット
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <aside class="chapter-sidebar" aria-label="単元メニュー">
+        <span class="kicker-label">単元を選ぶ（全8章）</span>
+        <div id="chapter-list" class="chapter-list"></div>
+      </aside>
+
+      <main id="main-workspace" class="main-workspace" aria-live="polite"></main>
+    </div>
+
+    <footer class="site-footer">
+      <div>学習内容の根拠：中学校外国語科「Here We Go! ENGLISH COURSE 1」年間指導計画・単元系統一覧表・CAN-DOリスト・小中連携対照表・スピーチ読解ワークシート・文法解説ドリルおよび学習ガイドをもとに構成しています。</div>
+      <div>解答状況やブックマークは自動で保存され、次回開いたときも続きから学習できます。</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS = [
+      {
+        id: `unit1`,
+        code: `Unit 1`,
+        period: `4〜5月`,
+        title: `自己紹介と「できること」`,
+        cando: `自分のことを伝え、相手のことをよく知ることができる`,
+        reference: {
+          patterns: [
+            {
+              en: `I'm Eri. / I'm from Japan.`,
+              ja: `私はエリです。／ 私は日本出身です。`,
+              note: `主語が「私（I）」で「〜です」を表すときは be動詞 am を使います。I am を短くすると I'm になります。`
+            },
+            {
+              en: `I like spring. / I don't like spring.`,
+              ja: `私は春が好きです。／ 私は春が好きではありません。`,
+              note: `動作や気持ちを表す一般動詞（like など）の否定文は、動詞の前に don't（do not）を置きます。`
+            },
+            {
+              en: `I can play the drums. / I can't play the drums.`,
+              ja: `私はドラムを演奏できます。／ 私はドラムを演奏できません。`,
+              note: `「〜できる」は助動詞 can ＋ 動詞の原形。「できない」は can't（cannot）を使います。`
+            }
+          ],
+          tableTitle: `Unit 1 でおさえる文のしくみ`,
+          tableHeaders: [`伝えたいこと`, `肯定文（〜です・します）`, `否定文（〜ではありません）`],
+          tableRows: [
+            [`名前・出身（be動詞）`, `I am [I'm] a student.`, `I am not [I'm not] ~.`],
+            [`好み（一般動詞）`, `I like music.`, `I don't like music.`],
+            [`できること（助動詞 can）`, `I can play tennis.`, `I can't play tennis.`]
+          ],
+          pitfallTitle: `テストで差がつく！3つの注意ポイント`,
+          pitfallText: `① 楽器の演奏は play the drums のように the をつけますが、スポーツ（play soccer）には the をつけません。 ② 英文を書くときは「文の最初は大文字」「単語と単語の間をあける」「文末にピリオド（.）」を忘れずに！ ③ ヘボン式ローマ字で自分の名前を正しく書けるようにしておきましょう。`,
+          workedExample: {
+            question: `例題：「私はギターをひくことができます。」を英語にしよう。`,
+            steps: [
+              `ステップ1：「私は〜できる」なので、まず I can を置きます。`,
+              `ステップ2：can の後ろは動詞の原形「演奏する（play）」を続けます。`,
+              `ステップ3：ギターは楽器なので the を忘れずにつけて the guitar にします。答えは I can play the guitar. です。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u1-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be動詞 am`,
+            prompt: `（ ）に入る最も適切な語を1つ選びましょう。`,
+            sentence: `Hello! I (　　) from Japan.`,
+            hint: `主語が I（私は）のときに使う be動詞はどれだったかな？`,
+            options: [`am`, `are`, `is`, `do`],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `are は主語が you（あなた）や複数のときに使います。`,
+              `is は主語が he / she / it など1人や1つのときに使います。`,
+              `from Japan の前には「〜出身である」を表す be動詞が必要です。`
+            ],
+            explanation: `「私は日本出身です」と言うときは I am from Japan. となります。主語が I のときの be動詞はいつでも am です。短縮して I'm from Japan. と言うこともよくあります。`,
+            translation: `こんにちは！私は日本出身です。`,
+            memo: `I ときたら be動詞は am（短縮形は I'm）。`
+          },
+          {
+            id: `u1-q2`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `can ＋ 楽器`,
+            prompt: `日本文の意味に合うように、英語の語句を正しい順番に並べかえましょう。`,
+            sentence: `私はドラムを演奏することができます。`,
+            hint: `「私は〜できる」＝ I can ＋ 動詞の原形。楽器の前には the がつきます！`,
+            words: [`play`, `can`, `the`, `I`, `drums`, `.`],
+            answerText: `I can play the drums .`,
+            displayAnswer: `I can play the drums.`,
+            explanation: `英語は「だれが（I）＋ どうできる（can play）＋ 何を（the drums）」の順番に並べます。can は助動詞なので、必ず動詞（play）のすぐ前に置きます。また、drums のような楽器を演奏するときは play のあとに the を忘れないのがポイントです。`,
+            translation: `私はドラムを演奏することができます。`,
+            memo: `楽器は play the ＋ 楽器名、スポーツは play ＋ スポーツ名。`
+          },
+          {
+            id: `u1-q3`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `一般動詞の否定文`,
+            prompt: `日本文に合う英文になるように、（　）に当てはまる英語1語（短縮形）を入力しましょう。`,
+            sentence: `私は春が好きではありません。 → I (　　) like spring.`,
+            hint: `like（好きだ）は一般動詞です。「〜しない」を表す短縮形は？`,
+            acceptedAnswers: [`don't`, `do not`],
+            displayAnswer: `don't`,
+            explanation: `like のような一般動詞の文を「〜しません／好きではありません」と否定にするときは、動詞の前に don't（do not の短縮形）を入れます。be動詞の否定 I'm not と混ざりやすいので、「後ろに一般動詞があるときは don't！」と覚えましょう。`,
+            translation: `私は春が好きではありません。`,
+            memo: `一般動詞の否定は don't ＋ 動詞の原形。`
+          },
+          {
+            id: `u1-q4`,
+            type: `fill`,
+            typeLabel: `まちがい直し`,
+            focus: `can の後ろの形`,
+            prompt: `次の英文の下線部にはまちがいがあります。正しい形1語に直して入力しましょう。`,
+            sentence: `I can [ plays ] soccer very well.`,
+            hint: `助動詞 can の後ろにくる動詞は、いつでも「もとの形（原形）」にします。`,
+            acceptedAnswers: [`play`],
+            displayAnswer: `play`,
+            explanation: `can（〜できる）の後ろに続く動詞は、いつでも s や ed をつけない「原形」にします。したがって plays から s をとって play に直すのが正解です。なお soccer はスポーツなので the は不要です。`,
+            translation: `私はとても上手にサッカーができます。`,
+            memo: `can の後ろの動詞はいつでも原形！`
+          }
+        ]
+      },
+      {
+        id: `unit2`,
+        code: `Unit 2`,
+        period: `5〜6月`,
+        title: `質問のしかたと相づち`,
+        cando: `会話から興味のあることなどの質問を聞き取り、その場でたずねることができる`,
+        reference: {
+          patterns: [
+            {
+              en: `Are you a new student? — Yes, I am. / No, I'm not.`,
+              ja: `あなたは新入生ですか。— はい、そうです。／ いいえ、ちがいます。`,
+              note: `be動詞（you are）の文を質問にするときは、Are を文の先頭に出します。`
+            },
+            {
+              en: `Do you play an instrument? — Yes, I do. / No, I don't.`,
+              ja: `あなたは楽器を演奏しますか。— はい、します。／ いいえ、しません。`,
+              note: `一般動詞（play, like など）の質問は、文の先頭に Do を置きます。`
+            },
+            {
+              en: `Can you read it? — Yes, I can. / No, I can't.`,
+              ja: `あなたはそれを読むことができますか。— はい、できます。／ いいえ、できません。`,
+              note: `can の文の質問は、Can を文の先頭に出します。答え方にも can を使います。`
+            }
+          ],
+          tableTitle: `3つの疑問文と答え方の見分け方`,
+          tableHeaders: [`文のタイプ`, `質問の作り方`, `Yes / No の答え方`],
+          tableRows: [
+            [`be動詞の文`, `Are you ~?`, `Yes, I am. / No, I'm not.`],
+            [`一般動詞の文`, `Do you ＋ 動詞 ~?`, `Yes, I do. / No, I don't.`],
+            [`助動詞 can の文`, `Can you ＋ 動詞 ~?`, `Yes, I can. / No, I can't.`]
+          ],
+          pitfallTitle: `コミュニケーションの4要素と「相づち（Response）」`,
+          pitfallText: `英会話では文法の正しさだけでなく、スマイル・アイコンタクト・クリアボイス（はっきりした声）・Response（反応・相づち）の4つが大切です。相手の返事を聞いたら Wow!（わあ！）／ Really?（本当？）／ That's nice!（いいね！）／ Awesome!（最高！）と返してから次の話につなげましょう。`,
+          workedExample: {
+            question: `例題：「( ) you like music? — Yes, I do.」の空らんに入るのは Are / Do / Can のどれ？`,
+            steps: [
+              `ステップ1：後ろの動詞 like は「好きだ」という一般動詞です。`,
+              `ステップ2：答えも Yes, I do. と do を使って答えています。`,
+              `ステップ3：よって先頭に入るのは Do です。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u2-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `疑問文の見分け`,
+            prompt: `答えの文をヒントにして、（　）に入る最も適切な語を選びましょう。`,
+            sentence: `A: (　　) you play an instrument?　B: Yes, I do.`,
+            hint: `Bの答えが Yes, I do. になっていることと、動詞 play（一般動詞）に注目しよう。`,
+            options: [`Are`, `Do`, `Can`, `Am`],
+            correctIndex: 1,
+            distractorNotes: [
+              `Are you ~? で聞かれたときは Yes, I am. と答えます。また一般動詞 play と一緒には使いません。`,
+              ``,
+              `Can you ~? で聞かれたときは Yes, I can. と答えます。`,
+              `Am は主語が I のときに使うため、you の前には置けません。`
+            ],
+            explanation: `質問に Yes, I do. と do を使って答えているので、質問の先頭も Do にします。また play は「演奏する」という一般動詞なので、Are ではなく Do を使ってたずねます。`,
+            translation: `A：あなたは楽器を演奏しますか。 B：はい、します。`,
+            memo: `質問の先頭と、答えの最後の語（am / do / can）は必ずおそろいにする！`
+          },
+          {
+            id: `u2-q2`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be動詞の答え方`,
+            prompt: `質問に合う自然な答えを選びましょう。`,
+            sentence: `A: Are you a new student?　B: No, (　　).`,
+            hint: `Are you ~? は be動詞の質問なので、I に対する be動詞を使って答えます。`,
+            options: [`I don't`, `I'm not`, `I can't`, `you aren't`],
+            correctIndex: 1,
+            distractorNotes: [
+              `I don't は Do you ~? と聞かれたときの答え方です。`,
+              ``,
+              `I can't は Can you ~? と聞かれたときの答え方です。`,
+              `「あなたは〜ですか」と聞かれているので、「私は（I）」で答えます。`
+            ],
+            explanation: `Are you ~?（あなたは〜ですか）と聞かれたら、「はい、私はそうです（Yes, I am.）」または「いいえ、私はちがいます（No, I'm not.）」と主語を I に変えて答えます。No, I'm not. は No, I am not. の短縮形です。`,
+            translation: `A：あなたは新入生ですか。 B：いいえ、ちがいます。`,
+            memo: `Are you ~? → Yes, I am. / No, I'm not.`
+          },
+          {
+            id: `u2-q3`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `Can you ~?`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `あなたはそれを読むことができますか。`,
+            hint: `「〜できますか」の質問は Can をいちばん先頭に置きます。`,
+            words: [`read`, `can`, `you`, `it`, `?`],
+            answerText: `can you read it ?`,
+            displayAnswer: `Can you read it?`,
+            explanation: `「あなたはそれができる」の You can read it. を疑問文にするときは、Can を主語 you の前に出して Can you read it? とします。最後はクエスチョンマーク（?）で終わります。`,
+            translation: `あなたはそれを読むことができますか。`,
+            memo: `疑問文は Can ＋ 主語 ＋ 動詞の原形 ~?`
+          },
+          {
+            id: `u2-q4`,
+            type: `choice`,
+            typeLabel: `4択・会話`,
+            focus: `相づち（Response）`,
+            prompt: `対話が自然につながるように、（　）に入る相手の反応（相づち）を選びましょう。`,
+            sentence: `A: I can play the drums!　B: (　　) That's nice!`,
+            hint: `「ドラムができるんだ！」と教えてもらったときの、驚いたりほめたりする自然な相づちはどれでしょう。`,
+            options: [`Really?`, `No, I don't.`, `Who's that?`, `I'm from Japan.`],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `Aさんは自分のことを話していて質問していないので、No, I don't. は不自然です。`,
+              `Who's that? は「あれはだれ？」という意味で、場面に合いません。`,
+              `I'm from Japan. は自己紹介の文で、相手の話への反応になっていません。`
+            ],
+            explanation: `相手が「ドラムを演奏できるよ！」と教えてくれたのに対して、Really?（本当？！）や Wow!（わあ！）などの相づち（Response）を返すと会話がぐっと弾みます。そのあとに That's nice!（いいね！）と続けてほめています。`,
+            translation: `A：私はドラムを演奏できるんだ！ B：本当？ それはいいね！`,
+            memo: `相づちの定番：Wow! / Really? / That's nice! / Awesome!`
+          }
+        ]
+      },
+      {
+        id: `unit3`,
+        code: `Unit 3`,
+        period: `6〜7月`,
+        title: `習慣・動名詞・したいこと`,
+        cando: `夏休みにすることなどを聞き取り、その場で自分のしたいことを話すことができる`,
+        reference: {
+          patterns: [
+            {
+              en: `What do you do during the summer vacation? — I usually visit my grandparents.`,
+              ja: `あなたは夏休みの間、何をしますか。— ふつうは祖父母を訪ねます。`,
+              note: `「何をしますか」とたずねるときは、疑問詞 What を先頭に置いて What do you do ~? と聞きます。`
+            },
+            {
+              en: `I like dancing. / Do you like dancing?`,
+              ja: `私は踊ることが好きです。／ あなたは踊ることが好きですか。`,
+              note: `動詞に -ing をつけると「〜すること」（動名詞）になります。like や enjoy の後ろによく使われます。`
+            },
+            {
+              en: `I want to get that blue one. / Do you want to try it?`,
+              ja: `私はあの青いものが欲しいです（買いたいです）。／ それをやってみたいですか。`,
+              note: `want to ＋ 動詞の原形で「〜したい」を表します。one は前に出た名詞の代わり（「〜のもの」）にも使います。`
+            }
+          ],
+          tableTitle: `動詞に -ing をつけるときのつづりのルール`,
+          tableHeaders: [`ルール`, `もとの動詞`, `-ing 形`],
+          tableRows: [
+            [`そのまま -ing をつける`, `play / read / sing`, `playing / reading / singing`],
+            [`e で終わる語は e をとって -ing`, `dance / make / write`, `dancing / making / writing`],
+            [`最後の文字を重ねて -ing`, `swim / run / get`, `swimming / running / getting`]
+          ],
+          pitfallTitle: `「Do you want to ~?」に Yes / No で答えるときのワナ`,
+          pitfallText: `Do you want to try it? と聞かれたとき、つい Yes, I want. と答えたくなる人が多いですが、これはバツ！ Do you ~? で聞かれているので、答えは Yes, I do. / No, I don't. になります。`,
+          workedExample: {
+            question: `例題：「私は海に行きたいです。」を want to を使って表そう。`,
+            steps: [
+              `ステップ1：「〜したい」は I want to を使います。`,
+              `ステップ2：to の後ろには動詞の原形「行く（go）」を置きます。`,
+              `ステップ3：「海へ」は to the beach を続けて、I want to go to the beach. となります。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u3-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `動名詞（-ing形）`,
+            prompt: `「私はおどることが好きです。」となるように、（　）に入る正しい形を選びましょう。`,
+            sentence: `I like (　　).`,
+            hint: `「〜すること」を表すには動詞に -ing をつけます。dance は e で終わる単語なので注意！`,
+            options: [`dance`, `dancing`, `danceing`, `dances`],
+            correctIndex: 1,
+            distractorNotes: [
+              `dance だけだと動詞が2つ（like と dance）並んでしまい、「おどること」になりません。`,
+              ``,
+              `dance のように e で終わる語に -ing をつけるときは、e をとってから ing をつけます。`,
+              `dances は3人称単数の現在形で、「おどること」という意味にはなりません。`
+            ],
+            explanation: `「おどること」のように動作を名詞として表したいときは、動詞の後ろに -ing をつけた形（動名詞）にします。dance は最後の文字が発音しない e なので、e を消してから ing をつけて dancing にするのがルールです。`,
+            translation: `私はおどることが好きです。`,
+            memo: `e で終わる動詞（dance, write, make）は e をとって -ing！`
+          },
+          {
+            id: `u3-q2`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `What do you ~?`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `あなたは夏休みの間、何をしますか。`,
+            hint: `疑問詞 What を文の先頭に置き、続けて do you do（あなたはしますか）を並べます。`,
+            words: [`do`, `what`, `do`, `you`, `during`, `the summer vacation`, `?`],
+            answerText: `what do you do during the summer vacation ?`,
+            displayAnswer: `What do you do during the summer vacation?`,
+            explanation: `「何をしますか」とたずねるときは What（何を）＋ do you do（あなたはしますか）の語順になります。最初の do は疑問文を作るための do、2つ目の do は「する」という一般動詞です。最後に「夏休みの間」を表す during the summer vacation を置きます。`,
+            translation: `あなたは夏休みの間、何をしますか。`,
+            memo: `What do you do ~? ＝「あなたは〜に何をしますか」`
+          },
+          {
+            id: `u3-q3`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `want to ＋ 動詞`,
+            prompt: `日本文に合う英文になるように、（　）に入る英語1語を入力しましょう。`,
+            sentence: `私はその青いものが欲しいです。 → I want (　　) get that blue one.`,
+            hint: `「〜したい」＝ want ( ？ ) ＋ 動詞の原形。`,
+            acceptedAnswers: [`to`],
+            displayAnswer: `to`,
+            explanation: `「〜したい」という希望を表すときは、want の後ろに to と動詞の原形（ここでは get＝手に入れる）をつなげます。want ＋ 名詞（例：I want a bike.）なら to はいりませんが、後ろに動詞がくるときは必ず to が必要です。`,
+            translation: `私はその青いものが欲しいです（買いたいです）。`,
+            memo: `want to ＋ 動詞の原形 ＝「〜したい」`
+          },
+          {
+            id: `u3-q4`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `Do you want to ~? の答え`,
+            prompt: `質問に対する最も正しい返事を選びましょう。`,
+            sentence: `A: Do you want to try this game?　B: Yes, (　　).`,
+            hint: `質問のいちばん最初の語（Do）に注目しよう！`,
+            options: [`I am`, `I can`, `I do`, `I want`],
+            correctIndex: 2,
+            distractorNotes: [
+              `Are you ~? と聞かれたときの答え方です。`,
+              `Can you ~? と聞かれたときの答え方です。`,
+              ``,
+              `日本語の「はい、したいです」につられて I want としがちですが、英語では質問の Do を受けて I do と答えます。`
+            ],
+            explanation: `Do you want to ~? は Do で始まる一般動詞の疑問文なので、答えるときも Yes, I do. / No, I don't. を使います。とてもテストでひっかかりやすい問題なので、「Do で聞かれたら do で答える」を徹底しましょう！`,
+            translation: `A：このゲームをやってみたいですか。 B：はい、やってみたいです。`,
+            memo: `Do you want to ~? → Yes, I do. / No, I don't.`
+          }
+        ]
+      },
+      {
+        id: `unit4`,
+        code: `Unit 4`,
+        period: `9〜10月`,
+        title: `他者紹介と「誰のもの」・代名詞`,
+        cando: `特徴から人物を聞き取り紹介することや、落とし物の持ち主を探すやり取りができる`,
+        reference: {
+          patterns: [
+            {
+              en: `This is Ms. Thusi. She's our English teacher.`,
+              ja: `こちらはトゥシ先生です。彼女は私たちの英語の先生です。`,
+              note: `目の前にいる人を紹介するときは This is ~.、少し離れた人なら That's ~. を使います。男性なら He、女性なら She で受けます。`
+            },
+            {
+              en: `Who's that? — He's a new student.`,
+              ja: `あれは誰ですか。— 彼は新入生です。`,
+              note: `「誰」をたずねる疑問詞は Who です。Who's は Who is の短縮形です。`
+            },
+            {
+              en: `Whose pencil case is that? — It's Hiro's. / Is it yours? — No, it's not mine.`,
+              ja: `あれは誰の筆箱ですか。— ヒロのものです。／ それはあなたのものですか。— いいえ、私のものではありません。`,
+              note: `「誰の（誰のもの）」は Whose を使います。「ヒロのもの」のように名前の後ろに 's をつけると「〜のもの」になります。`
+            }
+          ],
+          tableTitle: `代名詞の4つの形（よく使うもの）`,
+          tableHeaders: [`主格（〜は）`, `所有格（〜の）`, `目的格（〜を・に）`, `所有代名詞（〜のもの）`],
+          tableRows: [
+            [`I（私は）`, `my（私の）`, `me（私を・に）`, `mine（私のもの）`],
+            [`you（あなたは）`, `your（あなたの）`, `you（あなたを・に）`, `yours（あなたのもの）`],
+            [`he（彼は）`, `his（彼の）`, `him（彼を・に）`, `his（彼のもの）`],
+            [`she（彼女は）`, `her（彼女の）`, `her（彼女を・に）`, `hers（彼女のもの）`]
+          ],
+          pitfallTitle: `Who と Whose の見分け方`,
+          pitfallText: `つづりが似ていますが、Who（フー）＝「誰」、Whose（フーズ）＝「誰の／誰のもの」です。後ろに名詞（Whose pen / Whose bag）がくるときは必ず Whose を使います！`,
+          workedExample: {
+            question: `例題：「Is this our classroom?（ここは私たちの教室ですか）」に No で答えよう。`,
+            steps: [
+              `ステップ1：this や that で聞かれた文を Yes / No で答えるときは、主語を it に変えます。`,
+              `ステップ2：No の後ろなので、is の否定形 isn't を使います。`,
+              `ステップ3：答えは No, it isn't. になります。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u4-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `He's / She's`,
+            prompt: `（ ）に入る最も適切な語を選びましょう。`,
+            sentence: `That's Mr. Hoshino. (　　) our P.E. teacher.`,
+            hint: `Mr. は男性につける敬称です。「彼は〜です」を表す短縮形はどれかな？`,
+            options: [`She's`, `He's`, `I'm`, `You're`],
+            correctIndex: 1,
+            distractorNotes: [
+              `She's は「彼女は〜です」なので、Ms. など女性に対して使います。`,
+              ``,
+              `I'm は「私は〜です」という意味で、Mr. Hoshino を指しません。`,
+              `You're は「あなたは〜です」という意味です。`
+            ],
+            explanation: `Mr. Hoshino（星野先生）は男性なので、「彼は〜です」を表す He is の短縮形 He's を使います。なお P.E. は「体育」のことです。`,
+            translation: `あちらは星野先生です。私たちの体育の先生です。`,
+            memo: `Mr.（男性）→ He / Ms.（女性）→ She`
+          },
+          {
+            id: `u4-q2`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `Who is ~?`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `あれは誰ですか。`,
+            hint: `「誰」を表す疑問詞 Who をいちばん前に置きます。`,
+            words: [`that`, `is`, `who`, `?`],
+            answerText: `who is that ?`,
+            displayAnswer: `Who is that?`,
+            explanation: `「あれは〜です」の That is ~. の部分が「誰」にあたるため、Who を先頭に置いて残りを疑問文の語順（is that）にします。つなげて Who's that? と書くこともよくあります。`,
+            translation: `あれは誰ですか。`,
+            memo: `Who is ~? ＝「〜は誰ですか」`
+          },
+          {
+            id: `u4-q3`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `Whose`,
+            prompt: `答えの文に合わせて、（　）に入る疑問詞を選びましょう。`,
+            sentence: `A: (　　) pencil case is that?　B: It's Hiro's.`,
+            hint: `Bが「ヒロのものです（Hiro's）」と持ち主を答えています。「誰の」を表す疑問詞は？`,
+            options: [`Who`, `Whose`, `Where`, `What`],
+            correctIndex: 1,
+            distractorNotes: [
+              `Who は「誰」という意味で、後ろに名詞 pencil case をつなげることはできません。`,
+              ``,
+              `Where は「どこ」と場所を聞く疑問詞です。`,
+              `What pencil case は「何の筆箱」になり、答えの Hiro's と合いません。`
+            ],
+            explanation: `「誰の筆箱ですか」と持ち主をたずねるときは Whose（誰の）を使います。Whose ＋ 名詞（pencil case）＋ is that? の形をおさえましょう。答えるときは人の名前に 's をつけて It's Hiro's.（ヒロのものです）と表します。`,
+            translation: `A：あれは誰の筆箱ですか。 B：ヒロのものです。`,
+            memo: `Whose ＋ 名詞 ＝「誰の〜」`
+          },
+          {
+            id: `u4-q4`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `所有代名詞 mine`,
+            prompt: `日本文に合うように、（　）に当てはまる英語1語を入力しましょう。`,
+            sentence: `A: Is it yours?（それはあなたのものですか）　B: No, it's not (　　).（いいえ、私のものではありません）`,
+            hint: `my には後ろに名詞（my pen など）が必要ですが、「私のもの」と1語で言うときは？`,
+            acceptedAnswers: [`mine`],
+            displayAnswer: `mine`,
+            explanation: `「あなたのもの」を表す yours に対して、「私のもの」を1語で表すときは所有代名詞の mine を使います。my の後ろには必ず名詞がきますが、mine はそれだけで「私のもの」という意味になります。`,
+            translation: `A：それはあなたのものですか。 B：いいえ、私のものではありません。`,
+            memo: `my ＋ 名詞 ＝ mine（私のもの）／ your ＋ 名詞 ＝ yours（あなたのもの）`
+          }
+        ]
+      },
+      {
+        id: `unit5`,
+        code: `Unit 5`,
+        period: `10月`,
+        title: `命令文と「どこ・いつ」の質問`,
+        cando: `指示・注意・誘いをしたり、場所や時間の希望をきき出したりできる`,
+        reference: {
+          patterns: [
+            {
+              en: `Turn on your camera. / Don't be shy. / Let's begin.`,
+              ja: `カメラをオンにしてください。／ 恥ずかしがらないでください。／ 始めましょう。`,
+              note: `動詞の原形で始めると「〜しなさい」、Don't をつけると「〜しないで」、Let's をつけると「〜しましょう」になります。`
+            },
+            {
+              en: `Where's the science lab? — It's on the first floor.`,
+              ja: `理科室はどこですか。— 1階にあります。`,
+              note: `場所を聞くときは Where を使います。一般動詞の文なら Where do you have lunch?（どこで昼食をとりますか）のように do を使います。`
+            },
+            {
+              en: `When's your next match? — It's next month.`,
+              ja: `あなたの次の試合はいつですか。— 来月です。`,
+              note: `日時や時期を聞くときは When を使います。「いつ練習しますか」は When do you practice? です。`
+            }
+          ],
+          tableTitle: `命令文の3つのパターン（Unit 5）`,
+          tableHeaders: [`種類`, `文の形`, `例文`],
+          tableRows: [
+            [`肯定の命令文`, `動詞の原形 ~.`, `Turn on your camera. / Open your book.`],
+            [`否定の命令文`, `Don't ＋ 動詞の原形 ~.`, `Don't run here. / Don't be late.`],
+            [`誘う文`, `Let's ＋ 動詞の原形 ~.`, `Let's begin. / Let's eat together.`]
+          ],
+          pitfallTitle: `形容詞の命令文には「be」を忘れずに！`,
+          pitfallText: `shy（恥ずかしがりな）や late（遅れた）、quiet（静かな）は「動詞」ではなく「形容詞」です。だから「恥ずかしがらないで」と言いたいときは Don't shy. ではなく、必ず動詞の原形 be を入れて Don't be shy. とします！ていねいに頼むときは Please を前か後ろ（, please）につけます。`,
+          workedExample: {
+            question: `例題：「あなたは放課後どこで練習しますか。」を英語にしよう。`,
+            steps: [
+              `ステップ1：「どこで」を聞くので、最初に Where を置きます。`,
+              `ステップ2：動詞は一般動詞の practice なので、do you practice を続けます。`,
+              `ステップ3：「放課後に」after school を最後に置いて Where do you practice after school? となります。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u5-q1`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `否定の命令文`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `恥ずかしがらないでください。`,
+            hint: `「〜しないで」＝ Don't ＋ 動詞の原形。shy は形容詞なので、前に be を置きます！`,
+            words: [`shy`, `don't`, `be`, `.`],
+            answerText: `don't be shy .`,
+            displayAnswer: `Don't be shy.`,
+            explanation: `「〜しないで」という否定の命令文は Don't ＋ 動詞の原形 で作ります。shy は「恥ずかしがりな」という形容詞（状態を表す言葉）なので、そのまま Don't shy. とすることはできません。形容詞を命令文にするときは、be動詞の原形 be を補って Don't be shy. とします。`,
+            translation: `恥ずかしがらないでください。`,
+            memo: `形容詞の前には be を入れる（Be quiet. / Don't be shy. / Don't be late.）。`
+          },
+          {
+            id: `u5-q2`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `Where と When`,
+            prompt: `答えの文に合わせて、（　）に入る疑問詞を選びましょう。`,
+            sentence: `A: (　　) is the science lab?　B: It's on the first floor.`,
+            hint: `Bが「1階にあります（on the first floor）」と場所を答えています。`,
+            options: [`When`, `Where`, `Who`, `Whose`],
+            correctIndex: 1,
+            distractorNotes: [
+              `When は「いつ」と時間を聞く疑問詞です。`,
+              ``,
+              `Who は「誰」と人を聞く疑問詞です。`,
+              `Whose は「誰の」と持ち主を聞く疑問詞です。`
+            ],
+            explanation: `on the first floor（1階に）と場所を答えているので、質問は「どこ」をたずねる Where を使います。science lab は「理科室」という重要語彙なのでセットで覚えておきましょう。`,
+            translation: `A：理科室はどこですか。 B：1階にあります。`,
+            memo: `Where ＝「どこ」／ science lab ＝「理科室」／ cafeteria ＝「食堂・カフェテリア」`
+          },
+          {
+            id: `u5-q3`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `When の疑問文`,
+            prompt: `日本文の意味に合うように、（　）に当てはまる英語1語を入力しましょう。`,
+            sentence: `あなたの次の試合はいつですか。 → (　　) is your next match?`,
+            hint: `「いつ」をたずねる疑問詞を1語入れましょう（文頭なので大文字で始めます）。`,
+            acceptedAnswers: [`when`],
+            displayAnswer: `When`,
+            explanation: `時期や日時について「いつ〜ですか」とたずねるときは、疑問詞 When を文の先頭に置きます。When is ~? を短くして When's your next match? とすることもできます。`,
+            translation: `あなたの次の試合はいつですか。`,
+            memo: `When ＝「いつ」`
+          },
+          {
+            id: `u5-q4`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be が必要な否定命令文`,
+            prompt: `「学校に遅刻しないで（遅れないで）。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `Don't (　　) late for school.`,
+            hint: `be late for ~ で「〜に遅れる」という意味になります。Don't の後ろの形は？`,
+            options: [`is`, `are`, `be`, `do`],
+            correctIndex: 2,
+            distractorNotes: [
+              `is は原形ではないため、Don't の後ろには置けません。`,
+              `are は原形ではないため、Don't の後ろには置けません。`,
+              ``,
+              `late は動詞ではなく形容詞なので、do late とは言えません。`
+            ],
+            explanation: `「〜に遅れる」は be late for ~ という表現を使います。命令文（Don't の後ろ）では、am や are や is を使わず、必ずもとの形である「be」を使います。`,
+            translation: `学校に遅刻してはいけません（遅れないで）。`,
+            memo: `be late for ~ ＝「〜に遅刻する」`
+          }
+        ]
+      },
+      {
+        id: `unit6`,
+        code: `Unit 6`,
+        period: `11月`,
+        title: `三人称単数現在形（3単現のs）`,
+        cando: `身近な人を紹介する文を読み、友達のすてきなところが伝わる紹介文を書くことができる`,
+        reference: {
+          patterns: [
+            {
+              en: `She likes singing and dancing.`,
+              ja: `彼女は歌うことと踊ることが好きです。`,
+              note: `主語が「I・you・複数」以外の1人（he, she, Tina, my father など）で現在の話のとき、一般動詞の後ろに -s をつけます。`
+            },
+            {
+              en: `Does she have a cold? — Yes, she does. / No, she doesn't.`,
+              ja: `彼女はかぜをひいていますか。— はい、そうです。／ いいえ、ちがいます。`,
+              note: `3人称単数の疑問文は、先頭に Does を置き、後ろの動詞は原形（have）にもどします！`
+            },
+            {
+              en: `She doesn't go to school.`,
+              ja: `彼女は学校に行きません。`,
+              note: `3人称単数の否定文は、動詞の前に doesn't（does not）を置き、動詞は原形（go）にもどします！`
+            }
+          ],
+          tableTitle: `3単現の -s / -es のつけ方`,
+          tableHeaders: [`動詞のタイプ`, `例`, `3単現の形`],
+          tableRows: [
+            [`ふつうは -s をつける`, `like / play / take`, `likes / plays / takes`],
+            [`s, sh, ch, x, o で終わると -es`, `go / watch / wash`, `goes / watches / washes`],
+            [`子音字＋y は y を i に変えて -es`, `study / try`, `studies / tries`],
+            [`特別な形（不規則）`, `have`, `has`]
+          ],
+          pitfallTitle: `「Who」が主語の疑問文に要注意！`,
+          pitfallText: `「あなたのクラスで誰が速く走りますか」のように、Who が主語（「誰が〜しますか」）になるときは、Do や Does を使いません！疑問詞 Who は3人称単数と同じ扱いになるため、Who runs fast in your class? のように動詞に -s をつけます。`,
+          workedExample: {
+            question: `例題：「ティナは日本語のレッスンを受けている（take）」を英語にしよう。`,
+            steps: [
+              `ステップ1：主語は Tina（私でもあなたでもない1人＝3人称単数）で、ふだんの習慣（現在）です。`,
+              `ステップ2：動詞 take に s をつけて takes にします。`,
+              `ステップ3：Tina takes Japanese lessons. となります。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u6-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `3単現の -s`,
+            prompt: `（ ）に入る最も適切な形を選びましょう。`,
+            sentence: `Tina (　　) Japanese lessons on weekends.`,
+            hint: `主語は Tina（3人称単数）で、週末の習慣（現在）を表しています。`,
+            options: [`take`, `takes`, `taking`, `is take`],
+            correctIndex: 1,
+            distractorNotes: [
+              `主語が Tina（3人称単数）で現在の文なので、原形のままでは使えません。`,
+              ``,
+              `taking だけでは動詞（述語）になれません。`,
+              `is と一般動詞の原形 take を並べることはできません。`
+            ],
+            explanation: `主語が「私（I）」「あなた（you）」「複数」以外の1人・1つ（Tina）で、現在の習慣や状態を表すときは、一般動詞に -s をつけます。したがって take に s をつけた takes が正解です。`,
+            translation: `ティナは週末に日本語のレッスンを受けています。`,
+            memo: `主語が3人称単数（he, she, 人名など）＋ 現在の文 → 動詞に s！`
+          },
+          {
+            id: `u6-q2`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `Does の後ろの動詞`,
+            prompt: `（ ）に入る最も適切な形を選びましょう。`,
+            sentence: `Does she (　　) a cold?`,
+            hint: `先頭に Does がすでに使われています。そのあとの動詞はどの形になるかな？`,
+            options: [`has`, `have`, `having`, `is`],
+            correctIndex: 1,
+            distractorNotes: [
+              `主語が she でも、文頭に Does が使われているときは動詞の s（has）はとれて原形になります！`,
+              ``,
+              `Does の後ろに -ing 形は来ません。`,
+              `Does と be動詞（is）を一緒には使いません。`
+            ],
+            explanation: `「主語が she だから has だ！」と引っかかりやすい超重要問題です。文頭の Does がすでに「3人称単数ですよ」という印を引き受けてくれているので、後ろの動詞は必ずもとの形（原形）の have にもどします。`,
+            translation: `彼女はかぜをひいていますか。`,
+            memo: `Does や doesn't が出てきたら、動詞は原形にもどす！（has → have）`
+          },
+          {
+            id: `u6-q3`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `doesn't ＋ 動詞`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `彼女は学校に行きません。`,
+            hint: `「〜しません」は doesn't ＋ 動詞の原形（go）を使います。`,
+            words: [`go`, `school`, `doesn't`, `she`, `to`, `.`],
+            answerText: `she doesn't go to school .`,
+            displayAnswer: `She doesn't go to school.`,
+            explanation: `主語が She（3人称単数）の一般動詞の否定文は、She のすぐ後ろに doesn't を置き、動詞は原形の go にします。goes にしないように気をつけましょう。「学校へ行く」は go to school です。`,
+            translation: `彼女は学校に行きません。`,
+            memo: `3単現の否定は doesn't ＋ 動詞の原形。`
+          },
+          {
+            id: `u6-q4`,
+            type: `fill`,
+            typeLabel: `まちがい直し`,
+            focus: `疑問詞 Who が主語の文`,
+            prompt: `「Who does run fast in your class?」は誤った文です。who が主語のルールに従って、（　）に正しい動詞1語を入力しましょう。`,
+            sentence: `あなたのクラスで誰が速く走りますか。 → Who (　　) fast in your class?`,
+            hint: `疑問詞 Who が主語（「誰が〜」）のときは does を使わず、Who を3人称単数とみなして動詞に s をつけます。`,
+            acceptedAnswers: [`runs`],
+            displayAnswer: `runs`,
+            explanation: `Who が「誰が〜しますか」と主語になるときは、語順が〈Who ＋ 動詞 ~?〉となり、do や does は使いません。また、Who は3人称単数扱いになるため、動詞 run に s をつけて runs にするのが正解です。`,
+            translation: `あなたのクラスで誰が速く走りますか。`,
+            memo: `Who が主語のときは does 不要＆動詞に -s！（Who runs fast?）`
+          }
+        ]
+      },
+      {
+        id: `unit7`,
+        code: `Unit 7 / Daily Life`,
+        period: `12〜2月`,
+        title: `過去形・時刻・道案内と前置詞`,
+        cando: `冬の出来事を手紙に書いたり、時刻や道案内についてやり取りしたりできる`,
+        reference: {
+          patterns: [
+            {
+              en: `I saw fireworks from a boat. / Did you enjoy your winter vacation?`,
+              ja: `私はボートから花火を見ました。／ 冬休みを楽しみましたか。`,
+              note: `過去の出来事を表すときは動詞を過去形（see → saw, go → went, eat → ate, give → gave）にします。疑問文は Did ＋ 主語 ＋ 動詞の原形 です。`
+            },
+            {
+              en: `It was fun. / The traditional buildings were beautiful.`,
+              ja: `それは楽しかったです。／ 伝統的な建物は美しかったです。`,
+              note: `be動詞の過去形は、am / is → was、are → were になります。`
+            },
+            {
+              en: `What time does the next bus come? / How long does it take from here?`,
+              ja: `次のバスは何時に来ますか。／ ここからどれくらい時間がかかりますか。`,
+              note: `時刻は What time ~?、所要時間は How long ~?（「どれくらいの時間」）、行き方は How ~? でたずねます。`
+            }
+          ],
+          tableTitle: `疑問詞と答えるときの前置詞セット`,
+          tableHeaders: [`疑問詞`, `聞くこと`, `答えるときの前置詞の例`],
+          tableRows: [
+            [`What day`, `曜日`, `on Monday（月曜日に）`],
+            [`What time`, `時刻`, `at 10:10 / at seven（7時に）`],
+            [`When`, `月・季節・日付`, `in winter（冬に）／ on April 1（4月1日に）`],
+            [`Where`, `場所`, `at school（狭い点）／ in Canada（広い空間）`],
+            [`How`, `手段・方法`, `by bus / by bicycle / on foot（徒歩で）`]
+          ],
+          pitfallTitle: `「時間・距離がかかる」の主語は It！`,
+          pitfallText: `「ここからどれくらいかかりますか」は How long does it take from here? と言います。この it は「それは」と訳しません。「時計の時刻（It is ten.）」や「所要時間（It takes 30 minutes.）」の主語には it を使うルールです。また「徒歩で」だけは by ではなく on foot なので注意！`,
+          workedExample: {
+            question: `例題：「あなたは昨日どこに行きましたか。」を英語にしよう。`,
+            steps: [
+              `ステップ1：「どこ」なので Where を文頭に置きます。`,
+              `ステップ2：昨日の話（過去）の疑問文なので、did you を続けます。`,
+              `ステップ3：did の後ろは動詞の原形 go にして、Where did you go yesterday? となります。`
+            ]
+          }
+        },
+        questions: [
+          {
+            id: `u7-q1`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `不規則動詞の過去形`,
+            prompt: `今年の冬休みの思い出を語る文です。（　）に入る最も適切な形を選びましょう。`,
+            sentence: `This year, I (　　) fireworks from a boat with my family. They were so beautiful!`,
+            hint: `後ろの文が were（過去形）になっています。「見た」を表す see の過去形はどれかな？`,
+            options: [`see`, `saw`, `sees`, `am seeing`],
+            correctIndex: 1,
+            distractorNotes: [
+              `see は現在形・原形です。後ろの They were so beautiful! と時制が合いません。`,
+              ``,
+              `sees は主語が3人称単数の現在の形です。主語は I であり、内容も過去の出来事です。`,
+              `「今まさに見ています」の意味になり、思い出話の were と合いません。`
+            ],
+            explanation: `後ろの文に They were so beautiful!（それらはとても美しかったです）と過去形が使われていることから、冬の思い出（過去）を話しているとわかります。「見る」see の過去形は不規則変化で saw になります。`,
+            translation: `今年、私は家族と一緒に川の上のボートから花火を見ました。とても美しかったです！`,
+            memo: `よく出る不規則過去形：go → went / see → saw / eat → ate / give → gave`
+          },
+          {
+            id: `u7-q2`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `What time ~?`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `次のバスは何時に来ますか。`,
+            hint: `「何時」は What time をセットで先頭に置きます。主語 the next bus は3人称単数なので does を使います。`,
+            words: [`the next bus`, `time`, `come`, `what`, `does`, `?`],
+            answerText: `what time does the next bus come ?`,
+            displayAnswer: `What time does the next bus come?`,
+            explanation: `「何時に〜しますか」と時刻を聞くときは、What time を文の先頭に置き、続けて一般動詞の疑問文の語順〈does ＋ 主語（the next bus）＋ 動詞の原形（come）?〉にします。答えは It comes at 10:10. のように at ＋ 時刻 を使います。`,
+            translation: `次のバスは何時に来ますか。`,
+            memo: `What time ＋ do [does] ＋ 主語 ＋ 動詞の原形 ~?`
+          },
+          {
+            id: `u7-q3`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `How long ~?`,
+            prompt: `Bの答えに合わせて、（　）に入る最も適切な表現を選びましょう。`,
+            sentence: `A: (　　) does it take to the park?　B: About 15 minutes on foot.`,
+            hint: `Bが「徒歩で約15分です」と、かかる時間を答えています。「どれくらいの時間」を聞く表現は？`,
+            options: [`How`, `How many`, `How long`, `What time`],
+            correctIndex: 2,
+            distractorNotes: [
+              `How だけだと「どうやって（手段）」を聞く表現になり、15分という答えと合いません。`,
+              `How many は「いくつの（数）」を聞く表現で、後ろに複数名詞が必要です。`,
+              ``,
+              `What time は「何時（時刻）」を聞く表現です。`
+            ],
+            explanation: `「どれくらいの時間（または長さ）がかかりますか」と所要時間をたずねるときは How long ~? を使います。How long does it take ~? は道案内の定番フレーズです。`,
+            translation: `A：公園までどれくらい時間がかかりますか。 B：徒歩で約15分です。`,
+            memo: `How long does it take ~? ＝「どれくらい時間がかかりますか」`
+          },
+          {
+            id: `u7-q4`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `手段の前置詞`,
+            prompt: `日本文に合う英文になるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `私は自転車で学校へ行きます。 → I go to school (　　) bicycle.`,
+            hint: `bus や bicycle などの交通手段を表すときの前置詞は？（in や on ではありません）`,
+            acceptedAnswers: [`by`],
+            displayAnswer: `by`,
+            explanation: `「自転車で」「バスで」のように交通手段を言うときは、前置詞の by を使って by bicycle / by bus のように表します（このとき a や the はつけません）。ちなみに「歩いて（徒歩で）」だけは例外で on foot と言います。`,
+            translation: `私は自転車で学校へ行きます。`,
+            memo: `by bus / by bicycle / by train（交通手段は by！ただし徒歩は on foot）`
+          }
+        ]
+      },
+      {
+        id: `reading`,
+        code: `読解スキミング`,
+        period: `年間・実戦`,
+        title: `長文読解のコツとスピーチ問題`,
+        cando: `日常的な話題の文章を読んで、おおまかな内容や書き手の伝えたい要点を捉えることができる`,
+        reference: {
+          patterns: [
+            {
+              en: `トピックセンテンス（各段落の第1文）に注目！`,
+              ja: `「この文は何について話しているのか（話題・テーマ）」を最初につかみます。`,
+              note: `1語1語すべてを日本語に訳してから理解しようとせず、まとまりの最初の文から全体の流れをイメージするのがコツです。`
+            },
+            {
+              en: `時間を表す語句やつなぎの言葉を目印にしよう`,
+              ja: `On my tenth birthday / every day / Sometimes / This year などの目印で出来事を追います。`,
+              note: `知らない単語に出会ってもそこで止まらず、前後の文脈から「プラスのことかな？」「ギターのことかな？」と推測しながら読み進めましょう。`
+            }
+          ],
+          tableTitle: `長文を読むときの3ステップ`,
+          tableHeaders: [`ステップ`, `意識すること`, `注目するヒント`],
+          tableRows: [
+            [`1. ざっとつかむ`, `話題は何か・いちばん伝えたいことは何か`, `最初の挨拶や第1文、くり返し出てくる単語`],
+            [`2. 流れを追う`, `いつ・だれが・何をしたか`, `時間を表す語句（tenth birthday, every day など）`],
+            [`3. 根拠を確かめる`, `質問の答えが本文のどこに書かれているか`, `設問のキーワードと同じ内容を表す文を探す`]
+          ],
+          pitfallTitle: `「概要把握」のテスト対策`,
+          pitfallText: `実際の高校入試や確認テストの長文では、英文全体の大まかなテーマや、本文に合う文・文を補う問題がよく出ます。一部の単語だけに引っ張られず、「文章全体を通して何を一番言いたいのか」で判断するのが正解への近道です。`,
+          workedExample: {
+            question: `例題：本文に「I love rock music.」「My father gave his guitar to me.」「I practice the guitar every day.」と続くとき、中心の話題は「音楽」それとも「ギター」？`,
+            steps: [
+              `ステップ1：最初は rock music が出てきますが、その後の文すべてで his guitar / Here it is / practice the guitar / the guitar looks old と「ギター」の話が続いています。`,
+              `ステップ2：よって、最初の rock music はギターの話に入るための導入であり、中心のテーマは「私のギター（my guitar）」だと見抜けます。`
+            ]
+          }
+        },
+        passages: [
+          {
+            id: `ayumi`,
+            label: `読解パッセージ A：クラスメイトの田中あゆみさんのスピーチ原稿`,
+            text: `Hello, friends! I'm Tanaka Ayumi.<br><strong>( 1 )</strong><br>I love rock music. On my tenth birthday, my father gave his guitar to me. Look! Here it is.<br>I practice the guitar every day. Sometimes I play music with my friends. It's so much fun.<br>Maybe the guitar looks old, but it's very special to me. Thank you.`,
+            vocab: `注：rock music（ロック音楽）／ gave（give「あげる・くれる」の過去形）／ Here it is.（これです。）／ maybe（たぶん・〜かもしれない）／ special（特別な）`
+          },
+          {
+            id: `david`,
+            label: `読解パッセージ B：ニューヨークの友達 David から Kota へ届いたはがき`,
+            text: `Dear Kota,<br>Happy New Year! I'm in New York now. Here in New York, we celebrate the new year with lots of fireworks. You can see them from different places in the city. This year, I saw them from a boat on the river with my family. They were so beautiful!<br>Did you enjoy your winter vacation? I'm really interested in New Year's traditions in Japan.`,
+            vocab: `注：celebrate（祝う）／ lots of fireworks（たくさんの花火）／ different places（いろいろな場所）／ be interested in ~（〜に興味がある）／ tradition（伝統）`
+          }
+        ],
+        questions: [
+          {
+            id: `rd-q1`,
+            type: `choice`,
+            typeLabel: `読解・テーマ把握`,
+            focus: `パッセージ A（あゆみさんのスピーチ）`,
+            prompt: `田中さんのスピーチのテーマをよりわかりやすくするため、パッセージ A の ( 1 ) のところに1文を足します。テーマを表すのに最もふさわしい文を1つ選びましょう。`,
+            sentence: `Hello, friends! I'm Tanaka Ayumi. ( 1 ) ...`,
+            hint: `後ろの文で「くり返し話されているもの（主役）」が何かをチェックしよう！`,
+            options: [
+              `a. Today, I want to talk about my family.`,
+              `b. Today, I want to talk about my guitar.`,
+              `c. Today, I want to talk about my favorite music.`
+            ],
+            correctIndex: 1,
+            distractorNotes: [
+              `お父さん（my father）は登場しますが、「ギターをくれた人」として触れているだけで、家族の紹介をするスピーチではありません。`,
+              ``,
+              `最初に I love rock music. が出てきますが、それ以降はすべて「ギターの思い出・毎日の練習・古いけれど大切なギター」について話しています。`
+            ],
+            explanation: `( 1 ) の後ろを読むと、「10歳の誕生日に父がギターをくれた」「見て！これです」「毎日ギターを練習している」「古く見えるかもしれないが私にとって特別だ」と、最初から最後までずっとギター（guitar）の話をしています。そのため、テーマを伝える文は b の Today, I want to talk about my guitar. が最もふさわしいとわかります。`,
+            translation: `（1の文）今日は、私のギターについて話したいと思います。`,
+            memo: `一部の単語（rock music や father）だけでなく、文章全体の主役が何かを見よう！`
+          },
+          {
+            id: `rd-q2`,
+            type: `choice`,
+            typeLabel: `読解・内容一致`,
+            focus: `パッセージ A（あゆみさんのスピーチ）`,
+            prompt: `パッセージ A の内容と合っているものを1つ選びましょう。`,
+            sentence: `スピーチの細かい事実を本文から確かめよう。`,
+            hint: `「いつ」「誰から」「どれくらいの頻度で」を表す語句を本文から探してみよう。`,
+            options: [
+              `10歳の誕生日に、お父さんからギターをもらった。`,
+              `ロック音楽はあまり好きではない。`,
+              `ギターの練習は週末だけしている。`,
+              `そのギターは新しくてピカピカに見える。`
+            ],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `本文に I love rock music.（ロック音楽が大好きです）とあるので反対です。`,
+              `本文には I practice the guitar every day.（毎日練習しています）とあります。`,
+              `本文には Maybe the guitar looks old（古く見えるかもしれない）とあります。`
+            ],
+            explanation: `本文の On my tenth birthday, my father gave his guitar to me.（10歳の誕生日に、父が父のギターを私にくれました）と一致するのは 1 つ目の選択肢です。every day（毎日）や looks old（古く見える）など、時間を表す語句や特徴を表す語句を落ち着いて照らし合わせるのがコツです。`,
+            translation: `10歳の誕生日に、父が父のギターを私にくれました。`,
+            memo: `選択肢の文と本文を1つずつ見比べる（every day ≠ 週末だけ）。`
+          },
+          {
+            id: `rd-q3`,
+            type: `choice`,
+            typeLabel: `読解・情報読み取り`,
+            focus: `パッセージ B（David のはがき）`,
+            prompt: `パッセージ B で、David が今年、家族と一緒に川の上のボートから見た「とても美しいもの（They）」は何ですか。`,
+            sentence: `This year, I saw them from a boat on the river with my family. They were so beautiful!`,
+            hint: `them や They は、その1つ前の文に出てくる複数名詞を指しています。`,
+            options: [
+              `たくさんの花火（fireworks）`,
+              `日本の伝統的な建物（traditional buildings）`,
+              `新しいボート（a boat）`,
+              `日本の新年の伝統（New Year's traditions）`
+            ],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `パッセージ B の中には traditional buildings は書かれていません。`,
+              `a boat は「そこから見た乗り物」であり、見た対象（複数形の them / They）ではありません。`,
+              `日本の新年の伝統は最後の文で「興味がある」と述べている対象です。`
+            ],
+            explanation: `英語では一度出た複数名詞を、次の文から them（それらを）や They（それらは）で言い換えます。前の文を見ると lots of fireworks（たくさんの花火）と複数形が出ており、「街のいろいろな場所からそれら（花火）を見ることができ、今年は家族とボートから見た」とつながっています。`,
+            translation: `今年、私は家族と一緒に川の上のボートからそれら（花火）を見ました。とても美しかったです！`,
+            memo: `them / They が出てきたら、すぐ前の文の複数名詞を探そう！`
+          },
+          {
+            id: `rd-q4`,
+            type: `fill`,
+            typeLabel: `読解・抜き出し`,
+            focus: `パッセージ B（David のはがき）`,
+            prompt: `パッセージ B の内容に合うように、本文中の単語を1語そのまま抜き出して（　）に入力しましょう。`,
+            sentence: `David is really (　　) in New Year's traditions in Japan.`,
+            hint: `パッセージ B のいちばん最後の文を見てみよう。「〜に興味がある」を表す語は？`,
+            acceptedAnswers: [`interested`],
+            displayAnswer: `interested`,
+            explanation: `パッセージ B の最後の文に I'm really interested in New Year's traditions in Japan.（私は日本の新年の伝統に本当に興味があります）と書かれています。主語を I から David に言い換えただけなので、interested をそのまま抜き出します。be interested in ~（〜に興味がある）は重要表現なので覚えておきましょう！`,
+            translation: `デイビッドは日本の新年の伝統に本当に興味があります。`,
+            memo: `be interested in ~ ＝「〜に興味がある」`
+          }
+        ]
+      }
+    ];
+
+    /* Application State */
+    const DEFAULT_STATE = {
+      activeChapterId: `unit1`,
+      viewMode: `both`,
+      filterMode: `all`,
+      answers: {},
+      bookmarks: {},
+      scrambleDrafts: {},
+      textDrafts: {},
+      hintOpen: {}
+    };
+
+    let appState = cloneDefaultState();
+    let saveTimer = null;
+
+    function cloneDefaultState() {
+      return {
+        activeChapterId: DEFAULT_STATE.activeChapterId,
+        viewMode: DEFAULT_STATE.viewMode,
+        filterMode: DEFAULT_STATE.filterMode,
+        answers: {},
+        bookmarks: {},
+        scrambleDrafts: {},
+        textDrafts: {},
+        hintOpen: {}
+      };
+    }
+
+    function normalizeAnswerText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/\s+([.?!])/g, `$1`)
+        .replace(/’/g, `'`);
+    }
+
+    function getAllQuestions() {
+      const list = [];
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        const ch = CHAPTERS[i];
+        for (let j = 0; j < ch.questions.length; j++) {
+          list.push({ chapter: ch, question: ch.questions[j] });
+        }
+      }
+      return list;
+    }
+
+    function findQuestionById(qid) {
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        const ch = CHAPTERS[i];
+        for (let j = 0; j < ch.questions.length; j++) {
+          if (ch.questions[j].id === qid) {
+            return { chapter: ch, question: ch.questions[j] };
+          }
+        }
+      }
+      return null;
+    }
+
+    function computeStats() {
+      const all = getAllQuestions();
+      const total = all.length;
+      let answered = 0;
+      let correct = 0;
+      let reviewCount = 0;
+
+      for (let i = 0; i < all.length; i++) {
+        const qid = all[i].question.id;
+        const ans = appState.answers[qid];
+        const isBookmarked = Boolean(appState.bookmarks[qid]);
+        if (ans) {
+          answered++;
+          if (ans.correct) {
+            correct++;
+          } else {
+            reviewCount++;
+          }
+        }
+        if (isBookmarked && (!ans || ans.correct)) {
+          reviewCount++;
+        }
+      }
+
+      return { total, answered, correct, reviewCount };
+    }
+
+    function getChapterStats(chapter) {
+      let total = chapter.questions.length;
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < chapter.questions.length; i++) {
+        const ans = appState.answers[chapter.questions[i].id];
+        if (ans) {
+          answered++;
+          if (ans.correct) correct++;
+        }
+      }
+      return { total, answered, correct };
+    }
+
+    function isQuestionVisibleUnderFilter(q) {
+      const ans = appState.answers[q.id];
+      const bookmarked = Boolean(appState.bookmarks[q.id]);
+      if (appState.filterMode === `unanswered`) {
+        return !ans;
+      }
+      if (appState.filterMode === `review`) {
+        return (ans && !ans.correct) || bookmarked;
+      }
+      return true;
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) {
+            statusEl.textContent = `学習記録を保存しました`;
+            if (saveTimer) clearTimeout(saveTimer);
+            saveTimer = setTimeout(function () {
+              const el = document.getElementById(`save-status`);
+              if (el) el.textContent = ``;
+            }, 2200);
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = ``;
+        }
+      }
+    }
+
+    function renderStats() {
+      const stats = computeStats();
+      const progEl = document.getElementById(`stat-progress`);
+      const progBarEl = document.getElementById(`stat-progress-bar`);
+      const progCapEl = document.getElementById(`stat-progress-caption`);
+      const accEl = document.getElementById(`stat-accuracy`);
+      const accCapEl = document.getElementById(`stat-accuracy-caption`);
+      const revEl = document.getElementById(`stat-review`);
+      const revCapEl = document.getElementById(`stat-review-caption`);
+
+      const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      if (progEl) progEl.textContent = `${stats.answered} / ${stats.total} 問`;
+      if (progBarEl) progBarEl.style.width = `${pct}%`;
+      if (progCapEl) {
+        if (stats.answered === 0) {
+          progCapEl.textContent = `まずは Unit 1 の参考書を読んで、最初の1問に答えてみましょう。`;
+        } else if (stats.answered === stats.total) {
+          progCapEl.textContent = `全問解答達成！おつかれさまでした。間違えた問題を見直してみましょう。`;
+        } else {
+          progCapEl.textContent = `全体の ${pct}% を解答しました（残り ${stats.total - stats.answered} 問）。`;
+        }
+      }
+
+      if (accEl && accCapEl) {
+        if (stats.answered === 0) {
+          accEl.textContent = `—`;
+          accCapEl.textContent = `解答すると自動で計算されます`;
+        } else {
+          const acc = Math.round((stats.correct / stats.answered) * 100);
+          accEl.textContent = `${acc}%`;
+          accCapEl.textContent = `${stats.answered}問中 ${stats.correct}問 正解`;
+        }
+      }
+
+      if (revEl && revCapEl) {
+        revEl.textContent = `${stats.reviewCount} 問`;
+        if (stats.reviewCount === 0) {
+          revCapEl.textContent = `要復習の問題はありません`;
+        } else {
+          revCapEl.textContent = `「要復習」フィルターでまとめて確認できます`;
+        }
+      }
+    }
+
+    function renderToolbarButtons() {
+      const modes = [`both`, `ref`, `quiz`];
+      for (let i = 0; i < modes.length; i++) {
+        const btn = document.getElementById(`mode-${modes[i]}`);
+        if (btn) {
+          if (appState.viewMode === modes[i]) {
+            btn.classList.add(`btn-active`);
+          } else {
+            btn.classList.remove(`btn-active`);
+          }
+        }
+      }
+      const filters = [`all`, `unanswered`, `review`];
+      for (let j = 0; j < filters.length; j++) {
+        const fbtn = document.getElementById(`filter-${filters[j]}`);
+        if (fbtn) {
+          if (appState.filterMode === filters[j]) {
+            fbtn.classList.add(`btn-active`);
+          } else {
+            fbtn.classList.remove(`btn-active`);
+          }
+        }
+      }
+    }
+
+    function renderSidebar() {
+      const listEl = document.getElementById(`chapter-list`);
+      if (!listEl) return;
+      let html = ``;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        const ch = CHAPTERS[i];
+        const st = getChapterStats(ch);
+        const isActive = ch.id === appState.activeChapterId;
+        let tagClass = `tag`;
+        if (st.answered === st.total && st.correct === st.total) {
+          tagClass = `tag tag-done`;
+        } else if (st.answered > 0) {
+          tagClass = `tag tag-slate`;
+        }
+        html += `
+          <button type="button" class="chapter-nav-btn ${isActive ? `is-active` : ``}" onclick="selectChapter('${ch.id}')">
+            <div class="chapter-nav-top">
+              <span class="chapter-code">${ch.code}</span>
+              <span class="${tagClass}">${st.correct}/${st.total} 正解</span>
+            </div>
+            <div class="chapter-title-nav">${escapeHtml(ch.title)}</div>
+          </button>
+        `;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderReferenceHtml(chapter) {
+      const ref = chapter.reference;
+      let patternsHtml = ``;
+      for (let i = 0; i < ref.patterns.length; i++) {
+        const p = ref.patterns[i];
+        patternsHtml += `
+          <div class="pattern-row">
+            <div class="pattern-en">${escapeHtml(p.en)}</div>
+            <div class="pattern-ja">${escapeHtml(p.ja)}</div>
+            <div class="pattern-note">${escapeHtml(p.note)}</div>
+          </div>
+        `;
+      }
+
+      let headersHtml = ``;
+      for (let h = 0; h < ref.tableHeaders.length; h++) {
+        headersHtml += `<th>${escapeHtml(ref.tableHeaders[h])}</th>`;
+      }
+
+      let rowsHtml = ``;
+      for (let r = 0; r < ref.tableRows.length; r++) {
+        const row = ref.tableRows[r];
+        let cellsHtml = ``;
+        for (let c = 0; c < row.length; c++) {
+          cellsHtml += `<td>${escapeHtml(row[c])}</td>`;
+        }
+        rowsHtml += `<tr>${cellsHtml}</tr>`;
+      }
+
+      let stepsHtml = ``;
+      for (let s = 0; s < ref.workedExample.steps.length; s++) {
+        stepsHtml += `<li>${escapeHtml(ref.workedExample.steps[s])}</li>`;
+      }
+
+      return `
+        <section class="section-block" aria-label="参考書パート">
+          <div class="section-title-row">
+            <h2 class="section-heading">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              参考書パート：重要ポイントと解き方
+            </h2>
+            <span class="tag">${escapeHtml(chapter.period)}</span>
+          </div>
+
+          <div class="panel ref-panel">
+            <div class="ref-subgroup">
+              <h3 class="ref-subtitle">1. おさえておきたい基本文</h3>
+              <div class="pattern-list">
+                ${patternsHtml}
+              </div>
+            </div>
+
+            <div class="ref-subgroup">
+              <h3 class="ref-subtitle">2. ${escapeHtml(ref.tableTitle)}</h3>
+              <div class="table-wrap">
+                <table class="ref-table">
+                  <thead><tr>${headersHtml}</tr></thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ref-subgroup">
+              <div class="callout-sage">
+                <div class="callout-title">
+                  <i data-lucide="lightbulb" aria-hidden="true"></i>
+                  ${escapeHtml(ref.pitfallTitle)}
+                </div>
+                <div>${escapeHtml(ref.pitfallText)}</div>
+              </div>
+            </div>
+
+            <div class="ref-subgroup">
+              <h3 class="ref-subtitle">3. 例題でつかむ考え方のステップ</h3>
+              <p class="question-prompt">${escapeHtml(ref.workedExample.question)}</p>
+              <ol class="example-steps">${stepsHtml}</ol>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPassagesHtml(chapter) {
+      if (!chapter.passages || chapter.passages.length === 0) return ``;
+      let html = `<section class="section-block" aria-label="読解パッセージ"><h2 class="section-heading"><i data-lucide="file-text" aria-hidden="true"></i>読解する英文（パッセージ）</h2>`;
+      for (let i = 0; i < chapter.passages.length; i++) {
+        const psg = chapter.passages[i];
+        html += `
+          <div class="reading-passage-panel">
+            <div class="kicker-label">${escapeHtml(psg.label)}</div>
+            <p class="reading-en">${psg.text}</p>
+            <div class="reading-vocab">${escapeHtml(psg.vocab)}</div>
+          </div>
+        `;
+      }
+      html += `</section>`;
+      return html;
+    }
+
+    function renderQuestionCard(q, indexInChapter) {
+      const ans = appState.answers[q.id];
+      const isBookmarked = Boolean(appState.bookmarks[q.id]);
+      const isHintOpen = Boolean(appState.hintOpen[q.id]);
+
+      let cardStateClass = ``;
+      if (ans) {
+        cardStateClass = ans.correct ? `is-correct` : `is-wrong`;
+      }
+
+      let statusTagHtml = `<span class="tag">未解答</span>`;
+      if (ans) {
+        statusTagHtml = ans.correct
+          ? `<span class="tag tag-done">正解</span>`
+          : `<span class="tag tag-error">復習しよう</span>`;
+      }
+
+      let interactionHtml = ``;
+      if (q.type === `choice`) {
+        let optsHtml = ``;
+        for (let i = 0; i < q.options.length; i++) {
+          let cls = `choice-btn`;
+          let iconHtml = ``;
+          if (ans) {
+            if (i === q.correctIndex) {
+              cls += ` is-choice-correct`;
+              iconHtml = `<i data-lucide="check" aria-hidden="true"></i>`;
+            } else if (ans.selectedIndex === i && !ans.correct) {
+              cls += ` is-choice-wrong`;
+              iconHtml = `<i data-lucide="x" aria-hidden="true"></i>`;
+            }
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" ${ans ? `disabled` : ``} onclick="submitChoice('${q.id}', ${i})">
+              <span>${escapeHtml(q.options[i])}</span>
+              ${iconHtml}
+            </button>
+          `;
+        }
+        interactionHtml = `<div class="choice-grid">${optsHtml}</div>`;
+      } else if (q.type === `scramble`) {
+        const draftIndices = appState.scrambleDrafts[q.id] || [];
+        let trayHtml = ``;
+        if (ans) {
+          trayHtml = `<span>${escapeHtml(ans.rawInput || ``)}</span>`;
+        } else if (draftIndices.length === 0) {
+          trayHtml = `<span class="scramble-placeholder">下の単語チップを順番にタップして文を組み立ててください</span>`;
+        } else {
+          for (let t = 0; t < draftIndices.length; t++) {
+            const wIdx = draftIndices[t];
+            trayHtml += `
+              <button type="button" class="word-chip word-chip-placed" onclick="removeScrambleWord('${q.id}', ${t})">
+                ${escapeHtml(q.words[wIdx])}
+              </button>
+            `;
+          }
+        }
+
+        let bankHtml = ``;
+        if (!ans) {
+          for (let w = 0; w < q.words.length; w++) {
+            const used = draftIndices.indexOf(w) !== -1;
+            if (!used) {
+              bankHtml += `
+                <button type="button" class="word-chip" onclick="addScrambleWord('${q.id}', ${w})">
+                  ${escapeHtml(q.words[w])}
+                </button>
+              `;
+            }
+          }
+        }
+
+        const canSubmitScramble = !ans && draftIndices.length === q.words.length;
+        interactionHtml = `
+          <div class="scramble-area">
+            <div class="field-label">組み立てた英文</div>
+            <div class="scramble-tray">${trayHtml}</div>
+            ${!ans ? `
+              <div class="scramble-bank">${bankHtml}</div>
+              <div class="scramble-actions">
+                <button type="button" class="btn btn-primary" ${canSubmitScramble ? `` : `disabled`} onclick="submitScramble('${q.id}')">答え合わせ</button>
+                <button type="button" class="btn btn-sm" ${draftIndices.length === 0 ? `disabled` : ``} onclick="clearScramble('${q.id}')">やり直す</button>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      } else if (q.type === `fill`) {
+        const draftVal = appState.textDrafts[q.id] || ``;
+        const inputId = `input-${q.id}`;
+        interactionHtml = `
+          <form class="fill-form" onsubmit="submitFill(event, '${q.id}')">
+            <div class="input-field-group">
+              <label class="field-label" for="${inputId}">英語を入力（半角英字）</label>
+              <input
+                type="text"
+                id="${inputId}"
+                class="text-input"
+                value="${escapeHtml(ans ? ans.rawInput : draftVal)}"
+                ${ans ? `disabled` : ``}
+                oninput="updateFillDraft('${q.id}', this.value)"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+            ${!ans ? `<button type="submit" class="btn btn-primary">答え合わせ</button>` : ``}
+          </form>
+        `;
+      }
+
+      let feedbackHtml = ``;
+      if (ans) {
+        let distractorMsg = ``;
+        if (q.type === `choice` && !ans.correct && q.distractorNotes && q.distractorNotes[ans.selectedIndex]) {
+          distractorMsg = `
+            <div class="feedback-item">
+              <span class="feedback-label">あなたが選んだ答えについて</span>
+              <p class="feedback-text">${escapeHtml(q.distractorNotes[ans.selectedIndex])}</p>
+            </div>
+          `;
+        }
+        const correctText = q.type === `choice` ? q.options[q.correctIndex] : q.displayAnswer;
+
+        feedbackHtml = `
+          <div class="feedback-area">
+            <div class="feedback-banner ${ans.correct ? `is-ok` : `is-retry`}">
+              <span class="feedback-status-title">
+                <i data-lucide="${ans.correct ? `check-circle-2` : `alert-circle`}" aria-hidden="true"></i>
+                ${ans.correct ? `正解です！よくできました。` : `おしい！ここをチェックしてみよう。`}
+              </span>
+              <button type="button" class="btn btn-sm" onclick="retryQuestion('${q.id}')">この問題を解き直す</button>
+            </div>
+            <div class="feedback-body">
+              <div class="feedback-item">
+                <span class="feedback-label">正しい答え</span>
+                <p class="feedback-text answer-highlight">${escapeHtml(correctText)}</p>
+              </div>
+              ${distractorMsg}
+              <div class="feedback-item">
+                <span class="feedback-label">やさしい解説</span>
+                <p class="feedback-text">${escapeHtml(q.explanation)}</p>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-label">日本語訳</span>
+                <p class="feedback-text">${escapeHtml(q.translation)}</p>
+              </div>
+              <div class="feedback-item">
+                <span class="feedback-label">テスト対策メモ</span>
+                <p class="feedback-text">${escapeHtml(q.memo)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="panel question-card ${cardStateClass}" id="card-${q.id}">
+          <div class="question-header">
+            <div class="question-badges">
+              <span class="q-number">第${indexInChapter + 1}問</span>
+              <span class="tag tag-slate">${escapeHtml(q.typeLabel)}</span>
+              <span class="tag">${escapeHtml(q.focus)}</span>
+              ${statusTagHtml}
+            </div>
+            <button type="button" class="bookmark-btn ${isBookmarked ? `is-bookmarked` : ``}" onclick="toggleBookmark('${q.id}')">
+              <i data-lucide="bookmark" aria-hidden="true"></i>
+              ${isBookmarked ? `要復習ON` : `後で復習`}
+            </button>
+          </div>
+
+          <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+          <div class="question-sentence">${escapeHtml(q.sentence)}</div>
+
+          ${!ans ? `
+            <div class="hint-toggle-row">
+              <button type="button" class="btn btn-sm" onclick="toggleHint('${q.id}')">
+                <i data-lucide="help-circle" aria-hidden="true"></i>
+                ${isHintOpen ? `ヒントを閉じる` : `ヒントを見る`}
+              </button>
+            </div>
+            ${isHintOpen ? `<div class="hint-box">${escapeHtml(q.hint)}</div>` : ``}
+          ` : ``}
+
+          ${interactionHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById(`main-workspace`);
+      if (!ws) return;
+
+      let chIdx = 0;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (CHAPTERS[i].id === appState.activeChapterId) {
+          chIdx = i;
+          break;
+        }
+      }
+      const chapter = CHAPTERS[chIdx];
+      const prevChapter = chIdx > 0 ? CHAPTERS[chIdx - 1] : null;
+      const nextChapter = chIdx < CHAPTERS.length - 1 ? CHAPTERS[chIdx + 1] : null;
+
+      let html = `
+        <div class="chapter-header">
+          <div class="cando-box">
+            <span class="tag tag-slate">${escapeHtml(chapter.code)}</span>
+            <span class="kicker-label">到達目標：${escapeHtml(chapter.cando)}</span>
+          </div>
+          <h2 class="chapter-heading"><strong>${escapeHtml(chapter.code)}</strong>：${escapeHtml(chapter.title)}</h2>
+        </div>
+      `;
+
+      if (appState.viewMode === `both` || appState.viewMode === `ref`) {
+        html += renderReferenceHtml(chapter);
+      }
+
+      if (appState.viewMode === `both` || appState.viewMode === `quiz`) {
+        if (chapter.passages) {
+          html += renderPassagesHtml(chapter);
+        }
+
+        const visibleQuestions = [];
+        for (let q = 0; q < chapter.questions.length; q++) {
+          if (isQuestionVisibleUnderFilter(chapter.questions[q])) {
+            visibleQuestions.push({ item: chapter.questions[q], originalIndex: q });
+          }
+        }
+
+        html += `
+          <section class="section-block" aria-label="問題集パート">
+            <div class="section-title-row">
+              <h2 class="section-heading">
+                <i data-lucide="pen-line" aria-hidden="true"></i>
+                問題集パート（全${chapter.questions.length}問）
+              </h2>
+            </div>
+        `;
+
+        if (visibleQuestions.length === 0) {
+          html += `
+            <div class="panel empty-state">
+              <strong>現在の絞り込み条件に合う問題がありません</strong>
+              <p class="caption-sage">この単元には該当する問題がありません。「すべて」に戻すか、別の単元を選んでください。</p>
+              <div>
+                <button type="button" class="btn btn-sm" onclick="setFilter('all')">すべての問題を表示する</button>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `<div class="questions-list">`;
+          for (let v = 0; v < visibleQuestions.length; v++) {
+            html += renderQuestionCard(visibleQuestions[v].item, visibleQuestions[v].originalIndex);
+          }
+          html += `</div>`;
+        }
+        html += `</section>`;
+      }
+
+      html += `
+        <nav class="chapter-footer-nav" aria-label="単元移動">
+          <div>
+            ${prevChapter ? `
+              <button type="button" class="btn" onclick="selectChapter('${prevChapter.id}')">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                前の章：${escapeHtml(prevChapter.code)}
+              </button>
+            ` : ``}
+          </div>
+          <div>
+            ${nextChapter ? `
+              <button type="button" class="btn btn-primary" onclick="selectChapter('${nextChapter.id}')">
+                次の章：${escapeHtml(nextChapter.code)}
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            ` : ``}
+          </div>
+        </nav>
+      `;
+
+      ws.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      renderToolbarButtons();
+      renderSidebar();
+      renderWorkspace();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* Interactive Handlers (all hoisted function declarations) */
+    function selectChapter(chapterId) {
+      appState.activeChapterId = chapterId;
+      renderAll();
+      persistState();
+      const ws = document.getElementById(`main-workspace`);
+      if (ws && typeof ws.scrollIntoView === `function`) {
+        ws.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filter) {
+      appState.filterMode = filter;
+      renderAll();
+      persistState();
+    }
+
+    function toggleHint(qid) {
+      appState.hintOpen[qid] = !appState.hintOpen[qid];
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleBookmark(qid) {
+      appState.bookmarks[qid] = !appState.bookmarks[qid];
+      renderStats();
+      renderWorkspace();
+      persistState();
+    }
+
+    function submitChoice(qid, optionIndex) {
+      const found = findQuestionById(qid);
+      if (!found) return;
+      const q = found.question;
+      appState.answers[qid] = {
+        correct: optionIndex === q.correctIndex,
+        selectedIndex: optionIndex
+      };
+      renderAll();
+      persistState();
+    }
+
+    function addScrambleWord(qid, wordIndex) {
+      if (!appState.scrambleDrafts[qid]) {
+        appState.scrambleDrafts[qid] = [];
+      }
+      if (appState.scrambleDrafts[qid].indexOf(wordIndex) === -1) {
+        appState.scrambleDrafts[qid].push(wordIndex);
+      }
+      renderWorkspace();
+      persistState();
+    }
+
+    function removeScrambleWord(qid, trayPos) {
+      if (!appState.scrambleDrafts[qid]) return;
+      appState.scrambleDrafts[qid].splice(trayPos, 1);
+      renderWorkspace();
+      persistState();
+    }
+
+    function clearScramble(qid) {
+      appState.scrambleDrafts[qid] = [];
+      renderWorkspace();
+      persistState();
+    }
+
+    function submitScramble(qid) {
+      const found = findQuestionById(qid);
+      if (!found) return;
+      const q = found.question;
+      const indices = appState.scrambleDrafts[qid] || [];
+      const builtWords = [];
+      for (let i = 0; i < indices.length; i++) {
+        builtWords.push(q.words[indices[i]]);
+      }
+      let joined = builtWords.join(` `).replace(/\s+([.?!])/g, `$1`);
+      if (joined.length > 0) {
+        joined = joined.charAt(0).toUpperCase() + joined.slice(1);
+      }
+      const isCorrect = normalizeAnswerText(joined) === normalizeAnswerText(q.answerText);
+      appState.answers[qid] = {
+        correct: isCorrect,
+        rawInput: joined
+      };
+      renderAll();
+      persistState();
+    }
+
+    function updateFillDraft(qid, value) {
+      appState.textDrafts[qid] = value;
+    }
+
+    function submitFill(event, qid) {
+      if (event && typeof event.preventDefault === `function`) {
+        event.preventDefault();
+      }
+      const found = findQuestionById(qid);
+      if (!found) return;
+      const q = found.question;
+      const inputEl = document.getElementById(`input-${qid}`);
+      const raw = inputEl ? inputEl.value : (appState.textDrafts[qid] || ``);
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        if (inputEl) inputEl.focus();
+        return;
+      }
+      const norm = normalizeAnswerText(trimmed);
+      let isCorrect = false;
+      for (let i = 0; i < q.acceptedAnswers.length; i++) {
+        if (norm === normalizeAnswerText(q.acceptedAnswers[i])) {
+          isCorrect = true;
+          break;
+        }
+      }
+      appState.answers[qid] = {
+        correct: isCorrect,
+        rawInput: trimmed
+      };
+      appState.textDrafts[qid] = trimmed;
+      renderAll();
+      persistState();
+    }
+
+    function retryQuestion(qid) {
+      delete appState.answers[qid];
+      appState.scrambleDrafts[qid] = [];
+      appState.textDrafts[qid] = ``;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-danger-ghost`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `もう一度押すと全記録を消去`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-danger-ghost`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 記録をリセット`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) {
+              window.lucide.createIcons();
+            }
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-danger-ghost`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 記録をリセット`;
+      const keepChapter = appState.activeChapterId;
+      appState = cloneDefaultState();
+      appState.activeChapterId = keepChapter;
+      renderAll();
+      persistState();
+    }
+
+    function exportProgressCsv() {
+      const lines = [`単元,問題番号,焦点,解答状況,正誤,ブックマーク`];
+      const all = getAllQuestions();
+      for (let i = 0; i < all.length; i++) {
+        const ch = all[i].chapter;
+        const q = all[i].question;
+        const ans = appState.answers[q.id];
+        const bm = appState.bookmarks[q.id] ? `あり` : `なし`;
+        const status = ans ? `解答済み` : `未解答`;
+        const result = ans ? (ans.correct ? `正解` : `不正解`) : `-`;
+        lines.push(`"${ch.code}","${q.id}","${q.focus}","${status}","${result}","${bm}"`);
+      }
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `chu1-english-study-log.csv`
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.answers) appState.answers = {};
+            if (!appState.bookmarks) appState.bookmarks = {};
+            if (!appState.scrambleDrafts) appState.scrambleDrafts = {};
+            if (!appState.textDrafts) appState.textDrafts = {};
+            if (!appState.hintOpen) appState.hintOpen = {};
+          }
+        } catch (err) {
+          appState = cloneDefaultState();
+        }
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
