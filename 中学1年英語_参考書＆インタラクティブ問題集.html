@@ -1007,7 +1007,7 @@
       <div class="stats-grid" aria-label="学習の進捗サマリー">
         <div class="panel stat-card stat-card-wide">
           <span class="kicker-label">全体の学習進捗</span>
-          <div id="stat-progress" class="stat-value">0 / 32 問</div>
+          <div id="stat-progress" class="stat-value">0 / 72 問</div>
           <div class="progress-track" aria-hidden="true">
             <div id="stat-progress-bar" class="progress-fill"></div>
           </div>
@@ -1180,6 +1180,89 @@
             explanation: `can（〜できる）の後ろに続く動詞は、いつでも s や ed をつけない「原形」にします。したがって plays から s をとって play に直すのが正解です。なお soccer はスポーツなので the は不要です。`,
             translation: `私はとても上手にサッカーができます。`,
             memo: `can の後ろの動詞はいつでも原形！`
+          },
+          {
+            id: `u1-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be動詞の否定文`,
+            prompt: `「私は先生ではありません。」を表す英文になるように、（　）に入る語句を選びましょう。`,
+            sentence: `I (　　) a teacher.`,
+            hint: `a teacher は名詞で一般動詞ではありません。「〜ではありません」を表す be動詞の否定は？`,
+            options: [`don't`, `am not`, `can't`, `not am`],
+            correctIndex: 1,
+            distractorNotes: [
+              `don't は一般動詞（like や play）を否定するときに使います。`,
+              ``,
+              `can't は「〜できない」という意味になります。`,
+              `not は必ず be動詞（am）の後ろに置きます。`
+            ],
+            explanation: `「私は〜です（I am ~）」を否定にするときは、am のすぐ後ろに not を置いて I am not（短縮すると I'm not）にします。一般動詞の否定 don't と区別しましょう。`,
+            translation: `私は先生ではありません。`,
+            memo: `I am ~ の否定は I am not ~ / I'm not ~。`
+          },
+          {
+            id: `u1-q6`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `スポーツと楽器の表現`,
+            prompt: `（ ）に何も入れなくてよい（×）ものを1つ選びましょう。`,
+            sentence: `「〜を演奏する・する」の表現を比べよう！`,
+            hint: `楽器の前には the が必要ですが、スポーツの前には the をつけません。`,
+            options: [`I play (　) piano.`, `I play (　) guitar.`, `I play (　) basketball.`, `I play (　) drums.`],
+            correctIndex: 2,
+            distractorNotes: [
+              `piano は楽器なので the が必要です（play the piano）。`,
+              `guitar は楽器なので the が必要です（play the guitar）。`,
+              ``,
+              `drums は楽器なので the が必要です（play the drums）。`
+            ],
+            explanation: `play の後ろにスポーツ名（basketball, soccer, tennis など）がくるときは the をつけません。楽器名（piano, guitar, drums など）のときは the をつけます。`,
+            translation: `私はバスケットボールをします。`,
+            memo: `play ＋ スポーツ（theなし）／ play the ＋ 楽器（theあり）`
+          },
+          {
+            id: `u1-q7`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `can't の語順`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `私は一輪車に乗ることができません。`,
+            hint: `「一輪車に乗る」は ride a unicycle です。「〜できない」の can't は動詞 ride の前に置きます。`,
+            words: [`ride`, `I`, `unicycle`, `can't`, `a`, `.`],
+            answerText: `I can't ride a unicycle .`,
+            displayAnswer: `I can't ride a unicycle.`,
+            explanation: `「〜できない」を表す can't は、can と同じ場所（主語 I の後ろ・動詞 ride の前）に置きます。ride a unicycle は小学校でも習う「一輪車に乗る」という重要チャンクです。`,
+            translation: `私は一輪車に乗ることができません。`,
+            memo: `can't ＋ 動詞の原形 ＝「〜できない」`
+          },
+          {
+            id: `u1-q8`,
+            type: `fill`,
+            typeLabel: `書きかえ`,
+            focus: `肯定文 → 否定文`,
+            prompt: `次の英文を否定文に書きかえるとき、（　）に入る短縮形1語を入力しましょう。`,
+            sentence: `I can make sushi. → I (　　) make sushi.`,
+            hint: `can の否定の短縮形は？（アポストロフィ ' を忘れずに）`,
+            acceptedAnswers: [`can't`, `cannot`],
+            displayAnswer: `can't`,
+            explanation: `can を含む文を否定文にするときは、can の後ろに not をつけて cannot（短縮形は can't）にします。don't can のようにはしないので注意しましょう。`,
+            translation: `私はすしを作ることができません。`,
+            memo: `can の否定形は can't（cannot）。`
+          },
+          {
+            id: `u1-q9`,
+            type: `fill`,
+            typeLabel: `連語確認`,
+            focus: `自己紹介の重要表現`,
+            prompt: `日本文に合うように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `私は料理が得意です。 → I'm good (　　) cooking.`,
+            hint: `be good ( ？ ) ~ で「〜が得意だ」という意味の重要連語です。`,
+            acceptedAnswers: [`at`],
+            displayAnswer: `at`,
+            explanation: `「〜が得意です」と言いたいときは be good at ~ という連語を使います。at の後ろには名詞や動詞の -ing 形（cooking＝料理すること）を置きます。`,
+            translation: `私は料理が得意です。`,
+            memo: `be good at ~ ＝「〜が得意である」`
           }
         ]
       },
@@ -1300,6 +1383,83 @@
             explanation: `相手が「ドラムを演奏できるよ！」と教えてくれたのに対して、Really?（本当？！）や Wow!（わあ！）などの相づち（Response）を返すと会話がぐっと弾みます。そのあとに That's nice!（いいね！）と続けてほめています。`,
             translation: `A：私はドラムを演奏できるんだ！ B：本当？ それはいいね！`,
             memo: `相づちの定番：Wow! / Really? / That's nice! / Awesome!`
+          },
+          {
+            id: `u2-q5`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `Can you ~? の答え方`,
+            prompt: `対話が成り立つように、（　）に入る英語1語を入力しましょう。`,
+            sentence: `A: Can you make miso soup?　B: Yes, I (　　).`,
+            hint: `Can you ~? と聞かれているので、同じ助動詞を使って答えます。`,
+            acceptedAnswers: [`can`],
+            displayAnswer: `can`,
+            explanation: `Can you ~?（あなたは〜できますか）という質問に対しては、Yes, I can. / No, I can't. のように can を使って答えます。`,
+            translation: `A：あなたはみそ汁を作ることができますか。 B：はい、作れます。`,
+            memo: `Can you ~? → Yes, I can. / No, I can't.`
+          },
+          {
+            id: `u2-q6`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `Do you ~? の疑問文`,
+            prompt: `日本文の意味に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `あなたは野球チームに入っていますか（野球をしますか）。`,
+            hint: `一般動詞 play の疑問文なので、文頭に Do を置きます。`,
+            words: [`you`, `baseball`, `do`, `play`, `?`],
+            answerText: `do you play baseball ?`,
+            displayAnswer: `Do you play baseball?`,
+            explanation: `「あなたは野球をします」の You play baseball. を質問にするときは、文の先頭に Do をつけて Do you play baseball? にします。`,
+            translation: `あなたは野球をしますか。`,
+            memo: `一般動詞の質問：Do ＋ you ＋ 動詞の原形 ~?`
+          },
+          {
+            id: `u2-q7`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be動詞の疑問文`,
+            prompt: `「あなたは音楽部の部員ですか。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `(　　) you in the music club?`,
+            hint: `後ろに一般動詞がなく、in the music club（音楽部に所属している状態）が続いています。`,
+            options: [`Do`, `Are`, `Can`, `Is`],
+            correctIndex: 1,
+            distractorNotes: [
+              `後ろに一般動詞がないので Do は使えません。`,
+              ``,
+              `後ろに動詞の原形がないので Can は使えません。`,
+              `主語が you なので Is ではなく Are を使います。`
+            ],
+            explanation: `「あなたは〜にいます／所属しています（You are in ~）」を疑問文にするので、be動詞 Are を文頭に出して Are you in the music club? にします。`,
+            translation: `あなたは音楽部に入っていますか。`,
+            memo: `be in ~ ＝「〜（部活・場所など）に入っている」`
+          },
+          {
+            id: `u2-q8`,
+            type: `fill`,
+            typeLabel: `まちがい直し`,
+            focus: `疑問文の語順`,
+            prompt: `次の文のまちがいを直して、（　）に入る正しい語1語を入力しましょう。`,
+            sentence: `誤：You are from Canada? → 正：(　　) you from Canada?`,
+            hint: `be動詞の文を疑問文にするときは、主語と be動詞の順番を入れかえます。`,
+            acceptedAnswers: [`are`],
+            displayAnswer: `Are`,
+            explanation: `You are ~. を疑問文にするときは、be動詞の Are を主語 you の前に出して Are you from Canada? とします。`,
+            translation: `あなたはカナダ出身ですか。`,
+            memo: `疑問文の語順：be動詞 ＋ 主語 ~?`
+          },
+          {
+            id: `u2-q9`,
+            type: `fill`,
+            typeLabel: `連語確認`,
+            focus: `興味をたずねる表現`,
+            prompt: `「あなたは料理に興味がありますか。」となるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `Are you interested (　　) cooking?`,
+            hint: `be interested ( ？ ) ~ で「〜に興味がある」という重要連語です。`,
+            acceptedAnswers: [`in`],
+            displayAnswer: `in`,
+            explanation: `「〜に興味がある」は be interested in ~ で表します。友達を部活や活動に誘うときにも Are you interested in ~? とよく使います。`,
+            translation: `あなたは料理に興味がありますか。`,
+            memo: `Are you interested in ~? ＝「あなたは〜に興味がありますか」`
           }
         ]
       },
@@ -1414,6 +1574,90 @@
             explanation: `Do you want to ~? は Do で始まる一般動詞の疑問文なので、答えるときも Yes, I do. / No, I don't. を使います。とてもテストでひっかかりやすい問題なので、「Do で聞かれたら do で答える」を徹底しましょう！`,
             translation: `A：このゲームをやってみたいですか。 B：はい、やってみたいです。`,
             memo: `Do you want to ~? → Yes, I do. / No, I don't.`
+          },
+          {
+            id: `u3-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `動名詞のつづり（swim）`,
+            prompt: `「私はプールで泳ぐことが好きです。」となるように、（　）に入る正しい形を選びましょう。`,
+            sentence: `I like (　　) in the pool.`,
+            hint: `swim のように〈短母音＋子音字〉で終わる語は、最後の文字を重ねて -ing をつけます。`,
+            options: [`swiming`, `swimming`, `swim`, `swims`],
+            correctIndex: 1,
+            distractorNotes: [
+              `swim は m を2回重ねて swimming にする必要があります。`,
+              ``,
+              `swim だけでは「泳ぐこと」という名詞の働きになりません。`,
+              `swims は3人称単数の形です。`
+            ],
+            explanation: `swim や run に -ing をつけるときは、最後の文字を重ねて swimming / running とつづります。テストでスペルミスしやすい定番単語です。`,
+            translation: `私はプールで泳ぐことが好きです。`,
+            memo: `最後の文字を重ねる -ing：swim → swimming / run → running`
+          },
+          {
+            id: `u3-q6`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `like ＋ 動名詞`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `私はマンガを読むのが好きです。`,
+            hint: `「読むこと」は reading です。I like reading manga. の順になります。`,
+            words: [`manga`, `I`, `reading`, `like`, `.`],
+            answerText: `I like reading manga .`,
+            displayAnswer: `I like reading manga.`,
+            explanation: `「私は〜が好きです（I like）」の後ろに、「マンガを読むこと（reading manga）」を置きます。`,
+            translation: `私はマンガを読むのが好きです。`,
+            memo: `like ＋ 動詞の-ing形 ＝「〜することが好きだ」`
+          },
+          {
+            id: `u3-q7`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `頻度を表す副詞`,
+            prompt: `日本文に合う英文になるように、（　）に入る「ふだん・たいてい」を表す英語1語を入力しましょう。`,
+            sentence: `私はふだん祖父母を訪ねます。 → I (　　) visit my grandparents.`,
+            hint: `u で始まる「ふだん、たいてい」を表す単語です（always より少し頻度が低い語）。`,
+            acceptedAnswers: [`usually`],
+            displayAnswer: `usually`,
+            explanation: `usually は「ふだん、たいてい」という意味の頻度を表す副詞で、一般動詞（visit）のすぐ前に置きます。always（いつも）＞ usually（ふだん）＞ sometimes（ときどき）の順におさえましょう。`,
+            translation: `私はふだん祖父母を訪ねます。`,
+            memo: `頻度の副詞の位置：一般動詞の前、be動詞の後ろ（I usually visit ~.）`
+          },
+          {
+            id: `u3-q8`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `I want to ~`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `私はニューヨークを訪れたいです。`,
+            hint: `「〜したい」＝ I want to ＋ 動詞の原形（visit）。`,
+            words: [`visit`, `to`, `New York`, `I`, `want`, `.`],
+            answerText: `I want to visit New York .`,
+            displayAnswer: `I want to visit New York.`,
+            explanation: `「私は〜したい」は I want to で始め、そのあとに動詞の原形 visit と場所 New York を続けます。`,
+            translation: `私はニューヨークを訪れたいです。`,
+            memo: `I want to visit ＋ 場所 ＝「私は〜を訪れたいです」`
+          },
+          {
+            id: `u3-q9`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `前置詞 during`,
+            prompt: `「夏休みの間」を表すように、（　）に入る最も適切な語を選びましょう。`,
+            sentence: `What do you do (　　) the summer vacation?`,
+            hint: `「〜の間」という意味で、the summer vacation（特定の期間）の前に置く前置詞は？`,
+            options: [`during`, `at`, `on`, `to`],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `at は時刻や狭い場所の前に使います。`,
+              `on は曜日や日付の前に使います。`,
+              `to は方向（〜へ）を表します。`
+            ],
+            explanation: `during は「〜の間（ずっと／期間中に）」を表す前置詞で、during the summer vacation（夏休みの間）のように使います。`,
+            translation: `あなたは夏休みの間、何をしますか。`,
+            memo: `during the summer vacation ＝「夏休みの間」`
           }
         ]
       },
@@ -1529,6 +1773,89 @@
             explanation: `「あなたのもの」を表す yours に対して、「私のもの」を1語で表すときは所有代名詞の mine を使います。my の後ろには必ず名詞がきますが、mine はそれだけで「私のもの」という意味になります。`,
             translation: `A：それはあなたのものですか。 B：いいえ、私のものではありません。`,
             memo: `my ＋ 名詞 ＝ mine（私のもの）／ your ＋ 名詞 ＝ yours（あなたのもの）`
+          },
+          {
+            id: `u4-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `目的格（her / him）`,
+            prompt: `「私は彼女と一緒に山に登ります。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `I climb a mountain with (　　).`,
+            hint: `with（〜と一緒に）のような前置詞の後ろには、「彼女を・に」を表す目的格を置きます。`,
+            options: [`she`, `her`, `hers`, `his`],
+            correctIndex: 1,
+            distractorNotes: [
+              `she は主語（彼女は）として文頭に使う形です。`,
+              ``,
+              `hers は「彼女のもの」という所有代名詞です。`,
+              `his は「彼の／彼のもの」です。`
+            ],
+            explanation: `動詞の後ろや前置詞（with, to, for など）の後ろに代名詞を置くときは、目的格（me, you, him, her）を使います。「彼女と一緒に」は with her です。`,
+            translation: `私は彼女と一緒に山に登ります。`,
+            memo: `前置詞・動詞の後ろは目的格（me / him / her）！`
+          },
+          {
+            id: `u4-q6`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `This is not ~`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `こちらは私たちの理科の先生ではありません。`,
+            hint: `「こちらは〜です（This is）」の否定文なので、is の後ろに not を置きます。`,
+            words: [`our`, `this`, `teacher`, `science`, `not`, `is`, `.`],
+            answerText: `this is not our science teacher .`,
+            displayAnswer: `This is not our science teacher.`,
+            explanation: `「こちらは〜です」の This is の後ろに not を入れて否定文にします。「私たちの理科の先生」は our science teacher の語順になります。`,
+            translation: `こちらは私たちの理科の先生ではありません。`,
+            memo: `This is not ~. / This isn't ~. ＝「こちらは〜ではありません」`
+          },
+          {
+            id: `u4-q7`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `Is this ~? の答え方`,
+            prompt: `対話が成り立つように、（　）に入る主語の代名詞1語を入力しましょう。`,
+            sentence: `A: Is that your racket?　B: Yes, (　　) is.`,
+            hint: `this や that でたずねられた質問に答えるときの主語は？`,
+            acceptedAnswers: [`it`],
+            displayAnswer: `it`,
+            explanation: `Is this ~? や Is that ~? でたずねられた文に Yes / No で答えるときは、this や that をそのまま繰り返さず、必ず it に変えて Yes, it is. / No, it isn't. と答えます。`,
+            translation: `A：あれはあなたのラケットですか。 B：はい、そうです。`,
+            memo: `Is this [that] ~? → Yes, it is. / No, it isn't.`
+          },
+          {
+            id: `u4-q8`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `場所を表す前置詞`,
+            prompt: `「本がイスの下にあります。」となるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `The book is (　　) the chair.`,
+            hint: `on（〜の上に）、in（〜の中に）、( ？ )（〜の下に）。u で始まる前置詞です。`,
+            acceptedAnswers: [`under`],
+            displayAnswer: `under`,
+            explanation: `物の位置を表す前置詞は Daily Life 1（落とし物）の重要語彙です。on（〜の上に）、in（〜の中に）、under（〜の下に）、by（〜のそばに）をセットで覚えましょう。`,
+            translation: `本がイスの下にあります。`,
+            memo: `on（上）／ in（中）／ under（下）／ by（そば）`
+          },
+          {
+            id: `u4-q9`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `所有格（his / her）`,
+            prompt: `「彼の授業は人気です。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `(　　) class is popular.`,
+            hint: `後ろに名詞 class（授業）があるので、「彼の」を表す所有格を置きます。`,
+            options: [`He`, `His`, `Him`, `He's`],
+            correctIndex: 1,
+            distractorNotes: [
+              `He は「彼は」という主格です。`,
+              ``,
+              `Him は「彼を・に」という目的格です。`,
+              `He's は He is の短縮形で「彼は〜です」になります。`
+            ],
+            explanation: `名詞（class）の前につけて「彼の〜」を表すときは所有格の His を使います。`,
+            translation: `彼の授業は人気があります。`,
+            memo: `he（彼は）— his（彼の）— him（彼を・に）— his（彼のもの）`
           }
         ]
       },
@@ -1643,6 +1970,84 @@
             explanation: `「〜に遅れる」は be late for ~ という表現を使います。命令文（Don't の後ろ）では、am や are や is を使わず、必ずもとの形である「be」を使います。`,
             translation: `学校に遅刻してはいけません（遅れないで）。`,
             memo: `be late for ~ ＝「〜に遅刻する」`
+          },
+          {
+            id: `u5-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `肯定の命令文`,
+            prompt: `「私を見てください。」となるように、（　）に入る正しい形を選びましょう。`,
+            sentence: `(　　) at me.`,
+            hint: `「〜しなさい」という命令文は、主語（You）を省いて動詞の原形で始めます。`,
+            options: [`Look`, `Looking`, `Looks`, `To look`],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `Looking だけでは命令文になりません。`,
+              `命令文の文頭は必ず動詞の原形にします。`,
+              `To look では命令文になりません。`
+            ],
+            explanation: `相手に向かって「〜しなさい／してください」と言うときは、動詞の原形（Look）で文を始めます。`,
+            translation: `私を見てください。`,
+            memo: `肯定の命令文 ＝ 動詞の原形 ~.`
+          },
+          {
+            id: `u5-q6`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `誘いの文 Let's ~`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `いっしょに写真を撮りましょう。`,
+            hint: `「〜しましょう」＝ Let's ＋ 動詞の原形（take）。`,
+            words: [`a picture`, `take`, `let's`, `together`, `.`],
+            answerText: `let's take a picture together .`,
+            displayAnswer: `Let's take a picture together.`,
+            explanation: `「〜しましょう」と誘うときは Let's ＋ 動詞の原形 を使います。「写真を撮る」は take a picture、「いっしょに」は together です。`,
+            translation: `いっしょに写真を撮りましょう。`,
+            memo: `Let's ＋ 動詞の原形 ~. ＝「〜しましょう」`
+          },
+          {
+            id: `u5-q7`,
+            type: `fill`,
+            typeLabel: `連語確認`,
+            focus: `スイッチを入れる表現`,
+            prompt: `日本文に合う英文になるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `ラジオをつけてください。 → Turn (　　) the radio.`,
+            hint: `スイッチを「オンにする」は turn ( ？ )、反対に「消す・オフにする」は turn off です。`,
+            acceptedAnswers: [`on`],
+            displayAnswer: `on`,
+            explanation: `電気やカメラ、ラジオなどのスイッチを入れるときは turn on ~ を使います（反対は turn off ~）。`,
+            translation: `ラジオをつけてください。`,
+            memo: `turn on ~（つける）／ turn off ~（消す）`
+          },
+          {
+            id: `u5-q8`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `Where do you ~?`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `あなたは放課後どこで勉強しますか。`,
+            hint: `「どこで」を表す Where を先頭に置き、一般動詞の疑問文 do you study を続けます。`,
+            words: [`study`, `do`, `where`, `you`, `after school`, `?`],
+            answerText: `where do you study after school ?`,
+            displayAnswer: `Where do you study after school?`,
+            explanation: `「どこで〜しますか」と一般動詞の文で場所を聞くときは、Where ＋ do ＋ 主語 ＋ 動詞の原形 ~? の語順になります。`,
+            translation: `あなたは放課後どこで勉強しますか。`,
+            memo: `Where do you ＋ 動詞の原形 ~?`
+          },
+          {
+            id: `u5-q9`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `対話から疑問詞を判断`,
+            prompt: `Bの返事に合わせて、（　）に入る疑問詞1語を入力しましょう。`,
+            sentence: `A: (　　) do you take a bath?　B: After dinner.`,
+            hint: `Bが「夕食のあとです（After dinner.）」と時間を答えています。「いつ」を聞く語は？`,
+            acceptedAnswers: [`when`],
+            displayAnswer: `When`,
+            explanation: `After dinner.（夕食のあとで）とタイミング・時間を答えているので、質問は「いつ」をたずねる When を使います。`,
+            translation: `A：あなたはいつお風呂に入りますか。 B：夕食のあとです。`,
+            memo: `take a bath ＝「お風呂に入る」／ After dinner. には When で質問！`
           }
         ]
       },
@@ -1758,6 +2163,89 @@
             explanation: `Who が「誰が〜しますか」と主語になるときは、語順が〈Who ＋ 動詞 ~?〉となり、do や does は使いません。また、Who は3人称単数扱いになるため、動詞 run に s をつけて runs にするのが正解です。`,
             translation: `あなたのクラスで誰が速く走りますか。`,
             memo: `Who が主語のときは does 不要＆動詞に -s！（Who runs fast?）`
+          },
+          {
+            id: `u6-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `3単現の -ies（study）`,
+            prompt: `「私の父はよく英語を勉強します。」となるように、（　）に入る正しい形を選びましょう。`,
+            sentence: `My father often (　　) English.`,
+            hint: `study は〈子音字 d ＋ y〉で終わっています。y をどう変えるかな？`,
+            options: [`study`, `studys`, `studies`, `studying`],
+            correctIndex: 2,
+            distractorNotes: [
+              `主語が My father（3人称単数）なので原形のままにはできません。`,
+              `子音字＋y で終わる動詞は、y を i に変えて es をつけます。`,
+              ``,
+              `studying だけでは述語になりません。`
+            ],
+            explanation: `study や try のように〈子音字＋y〉で終わる動詞に3単現の s をつけるときは、y を i に変えて -es をつけます（studies / tries）。play のように〈母音字＋y〉の場合はそのまま plays になります。`,
+            translation: `私の父はよく英語を勉強します。`,
+            memo: `子音字＋y → y を i に変えて -es（study → studies）`
+          },
+          {
+            id: `u6-q6`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `複数の主語との見分け`,
+            prompt: `（ ）に入る最も適切な形を選びましょう。`,
+            sentence: `Alex and Kumi (　　) Japanese songs.`,
+            hint: `主語は Alex and Kumi（アレックスと久美＝2人・複数）です！`,
+            options: [`sings`, `sing`, `is sing`, `singing`],
+            correctIndex: 1,
+            distractorNotes: [
+              `Alex and Kumi は「2人（複数）」なので、3人称単数の -s はつけません！`,
+              ``,
+              `is と一般動詞の原形は並べられません。`,
+              `singing だけでは動詞になりません。`
+            ],
+            explanation: `3人称単数の s をつけるのは「1人・1つ（単数）」のときだけです。Alex and Kumi のように2人以上の複数になるときは、動詞は原形の sing のままにします。`,
+            translation: `アレックスと久美は日本の歌を歌います。`,
+            memo: `3人称でも「複数（they, A and B）」なら動詞に s はつけない！`
+          },
+          {
+            id: `u6-q7`,
+            type: `fill`,
+            typeLabel: `書きかえ`,
+            focus: `主語を I → He に書きかえ`,
+            prompt: `下線部を He に変えた文に書きかえるとき、（　）に入る動詞1語を入力しましょう。`,
+            sentence: `I watch TV every day. → He (　　) TV every day.`,
+            hint: `watch は ch で終わる動詞です。-s ではなく何をつけるかな？`,
+            acceptedAnswers: [`watches`],
+            displayAnswer: `watches`,
+            explanation: `s, sh, ch, x, o で終わる動詞（watch, wash, go など）に3単現の s をつけるときは、-es をつけて watches にします。`,
+            translation: `彼は毎日テレビを見ます。`,
+            memo: `ch で終わる動詞 ＋ es（watch → watches / teach → teaches）`
+          },
+          {
+            id: `u6-q8`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `Does ＋ 主語 ＋ 動詞の原形`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `ポールは中国に住んでいますか。`,
+            hint: `主語が Paul（3人称単数）の質問なので Does を文頭に置き、live は原形にします。`,
+            words: [`Paul`, `China`, `in`, `does`, `live`, `?`],
+            answerText: `does Paul live in China ?`,
+            displayAnswer: `Does Paul live in China?`,
+            explanation: `「〜に住む」は live in ~ です。主語が Paul（3人称単数）なので、文頭に Does を置いて Does Paul live in China? にします。`,
+            translation: `ポールは中国に住んでいますか。`,
+            memo: `Does ＋ 3人称単数の主語 ＋ 動詞の原形 ~?`
+          },
+          {
+            id: `u6-q9`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `Does ~? の答え方`,
+            prompt: `対話が成り立つように、（　）に入る短縮形1語を入力しましょう。`,
+            sentence: `A: Does Nick eat natto?　B: No, he (　　).`,
+            hint: `Does he ~? と聞かれているので、No の後ろは does not の短縮形を入れます。`,
+            acceptedAnswers: [`doesn't`, `does not`],
+            displayAnswer: `doesn't`,
+            explanation: `Does Nick ~? と聞かれたら、Nick を代名詞 he に変えて Yes, he does. / No, he doesn't. と答えます。`,
+            translation: `A：ニックは納豆を食べますか。 B：いいえ、食べません。`,
+            memo: `Does Nick ~? → Yes, he does. / No, he doesn't.`
           }
         ]
       },
@@ -1874,6 +2362,89 @@
             explanation: `「自転車で」「バスで」のように交通手段を言うときは、前置詞の by を使って by bicycle / by bus のように表します（このとき a や the はつけません）。ちなみに「歩いて（徒歩で）」だけは例外で on foot と言います。`,
             translation: `私は自転車で学校へ行きます。`,
             memo: `by bus / by bicycle / by train（交通手段は by！ただし徒歩は on foot）`
+          },
+          {
+            id: `u7-q5`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `過去形の疑問文と動詞の形`,
+            prompt: `「あなたは伝統的な食べ物を何か食べましたか。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `Did you (　　) any traditional food?`,
+            hint: `文頭に過去を表す Did が使われています。後ろの動詞は過去形（ate）ではなく…？`,
+            options: [`ate`, `eat`, `eats`, `eating`],
+            correctIndex: 1,
+            distractorNotes: [
+              `Did を使った疑問文では、動詞は過去形（ate）ではなく原形（eat）にもどします！`,
+              ``,
+              `Did の後ろに s はつけません。`,
+              `Did の後ろに -ing 形は来ません。`
+            ],
+            explanation: `Unit 7 Part 2 の重要基本文です。Did you ~? や didn't の文では、すでに did が「過去ですよ」と示しているので、動詞は必ず原形（eat）にもどします。`,
+            translation: `あなたは伝統的な食べ物を何か食べましたか。`,
+            memo: `Did / didn't が出てきたら、動詞は原形にもどす！（ate → eat / went → go）`
+          },
+          {
+            id: `u7-q6`,
+            type: `choice`,
+            typeLabel: `4択`,
+            focus: `be動詞の過去形（was / were）`,
+            prompt: `「その伝統的な建物は美しかったです。」となるように、（　）に入る語を選びましょう。`,
+            sentence: `The traditional buildings (　　) beautiful.`,
+            hint: `主語が buildings（複数形）で、「美しかった」と過去を表しています。are の過去形は？`,
+            options: [`was`, `were`, `is`, `are`],
+            correctIndex: 1,
+            distractorNotes: [
+              `was は単数（I, he, she, it）の過去形です。buildings は複数形なので使えません。`,
+              ``,
+              `is は現在の単数形です。`,
+              `are は現在形です。Unit 7 Part 4 の基本文では過去形の were を使います。`
+            ],
+            explanation: `be動詞の過去形は、単数なら was（am / is の過去）、複数なら were（are の過去）を使います。buildings に複数の s がついているので were を選びます。`,
+            translation: `その伝統的な建物は美しかったです。`,
+            memo: `am / is → was（単数の過去）／ are → were（複数の過去）`
+          },
+          {
+            id: `u7-q7`,
+            type: `scramble`,
+            typeLabel: `並べかえ`,
+            focus: `一般動詞の過去形（肯定文）`,
+            prompt: `日本文に合うように、語句を正しい順番に並べかえましょう。`,
+            sentence: `私は大みそかにお寺へ行きました。`,
+            hint: `「行った」は go の過去形 went です。日付・特定の日の前には on を使います。`,
+            words: [`a temple`, `went`, `I`, `on New Year's Eve`, `to`, `.`],
+            answerText: `I went to a temple on New Year's Eve .`,
+            displayAnswer: `I went to a temple on New Year's Eve.`,
+            explanation: `Unit 7 Part 1 の基本文です。「〜へ行った」は went to ~、New Year's Eve（大みそか）のような特定の日を表すときは前置詞 on を使います。`,
+            translation: `私は大みそかにお寺へ行きました。`,
+            memo: `go → went（行った）／ on New Year's Eve（大みそかに）`
+          },
+          {
+            id: `u7-q8`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `時刻の前置詞 at`,
+            prompt: `「私は10時に寝ます。」となるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `I go to bed (　　) ten.`,
+            hint: `時刻（10時、7時半など）のすぐ前に置く前置詞は？`,
+            acceptedAnswers: [`at`],
+            displayAnswer: `at`,
+            explanation: `時刻を表すときは前置詞の at を使います（at ten, at 7:30, at noon など）。曜日の on、季節や月の in としっかり使い分けましょう。`,
+            translation: `私は10時に寝ます。`,
+            memo: `時刻には at（at ten）／ 曜日・日付には on ／ 月・季節には in`
+          },
+          {
+            id: `u7-q9`,
+            type: `fill`,
+            typeLabel: `適語補充`,
+            focus: `「徒歩で」の表現`,
+            prompt: `「私は徒歩で（歩いて）駅へ行きます。」となるように、（　）に入る前置詞1語を入力しましょう。`,
+            sentence: `I go to the station (　　) foot.`,
+            hint: `バスなら by bus ですが、「徒歩で」だけは by ではなく別の前置詞を使います！`,
+            acceptedAnswers: [`on`],
+            displayAnswer: `on`,
+            explanation: `テストで狙われやすい超重要ポイントです。乗り物は by bus / by train ですが、「徒歩で」だけは例外として on foot と言います。`,
+            translation: `私は徒歩で駅へ行きます。`,
+            memo: `「徒歩で」＝ on foot（by foot はバツ！）`
           }
         ]
       },
@@ -1925,6 +2496,12 @@
             label: `読解パッセージ B：ニューヨークの友達 David から Kota へ届いたはがき`,
             text: `Dear Kota,<br>Happy New Year! I'm in New York now. Here in New York, we celebrate the new year with lots of fireworks. You can see them from different places in the city. This year, I saw them from a boat on the river with my family. They were so beautiful!<br>Did you enjoy your winter vacation? I'm really interested in New Year's traditions in Japan.`,
             vocab: `注：celebrate（祝う）／ lots of fireworks（たくさんの花火）／ different places（いろいろな場所）／ be interested in ~（〜に興味がある）／ tradition（伝統）`
+          },
+          {
+            id: `alice`,
+            label: `読解パッセージ C：雄太（Yuta）とアリス（Alice）のマンガについての会話`,
+            text: `Alice: I like the character, Koji, from Ao-i-Sora very much.<br>Yuta: Oh, I know that comic book, but I don't know about Koji.<br>Alice: Koji is a very kind boy. He's a strong kendo player. He's really cool to me. Yuta, I want to join the event about Ao-i-Sora at the city gym. Can you come?`,
+            vocab: `注：character（登場人物）／ comic book（マンガ本）／ kind（親切な）／ strong（強い）／ join（参加する）／ event（イベント）／ city gym（市民体育館）`
           }
         ],
         questions: [
@@ -2014,6 +2591,120 @@
             explanation: `パッセージ B の最後の文に I'm really interested in New Year's traditions in Japan.（私は日本の新年の伝統に本当に興味があります）と書かれています。主語を I から David に言い換えただけなので、interested をそのまま抜き出します。be interested in ~（〜に興味がある）は重要表現なので覚えておきましょう！`,
             translation: `デイビッドは日本の新年の伝統に本当に興味があります。`,
             memo: `be interested in ~ ＝「〜に興味がある」`
+          },
+          {
+            id: `rd-q5`,
+            type: `choice`,
+            typeLabel: `読解・内容把握`,
+            focus: `パッセージ A（あゆみさんのスピーチ）`,
+            prompt: `パッセージ A で、あゆみさんがときどき（Sometimes）友達と一緒にしていることは何ですか。`,
+            sentence: `Sometimes I play music with my friends. It's so much fun.`,
+            hint: `Sometimes で始まる文をそのまま日本語にしてみよう。`,
+            options: [
+              `音楽を演奏すること`,
+              `ロック音楽を聴きに行くこと`,
+              `新しいギターを買いに行くこと`,
+              `お父さんと誕生日のパーティーをすること`
+            ],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `本文には play music（音楽を演奏する）と書かれています。`,
+              `新しいギターを買うという記述はありません。`,
+              `誕生日にお父さんからギターをもらったという過去の話はありますが、友達とはしていません。`
+            ],
+            explanation: `本文第3段落の Sometimes I play music with my friends.（ときどき友達と一緒に音楽を演奏します）から、1つ目が正解です。`,
+            translation: `ときどき私は友達と一緒に音楽を演奏します。それはとても楽しいです。`,
+            memo: `sometimes ＝「ときどき」`
+          },
+          {
+            id: `rd-q6`,
+            type: `choice`,
+            typeLabel: `読解・内容一致`,
+            focus: `パッセージ B（David のはがき）`,
+            prompt: `パッセージ B の内容と合っているものを1つ選びましょう。`,
+            sentence: `David は今どこにいて、どんなことをしていますか。`,
+            hint: `第1文の I'm in ~ now. と、花火をどこから見られるかに注目しよう。`,
+            options: [
+              `David は今ニューヨークにいて、街のいろいろな場所から花火を見ることができると伝えている。`,
+              `David は今日本にいて、Kota と一緒にボートに乗っている。`,
+              `ニューヨークでは花火を使わずに静かに新年を祝う。`,
+              `David は日本の新年の伝統にまったく興味がない。`
+            ],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `David は I'm in New York now. と書いており、ニューヨークにいます。`,
+              `we celebrate the new year with lots of fireworks（たくさんの花火で新年を祝います）なので反対です。`,
+              `I'm really interested in ~（本当に興味があります）なので反対です。`
+            ],
+            explanation: `I'm in New York now. および You can see them from different places in the city.（街のいろいろな場所からそれらを見ることができます）の内容と一致する1つ目が正解です。`,
+            translation: `私は今ニューヨークにいます。街のいろいろな場所から花火を見ることができます。`,
+            memo: `in New York（ニューヨークに）／ different places（いろいろな場所）`
+          },
+          {
+            id: `rd-q7`,
+            type: `choice`,
+            typeLabel: `読解・人物の特徴`,
+            focus: `パッセージ C（雄太とアリスの会話）`,
+            prompt: `パッセージ C で、アリスが好きなキャラクター「Koji」の特徴として本文に書かれていないものはどれですか。`,
+            sentence: `Alice: Koji is a very kind boy. He's a strong kendo player. He's really cool to me.`,
+            hint: `アリスが Koji について説明している3つの文を1つずつ確認しよう。`,
+            options: [
+              `とても親切な少年である。`,
+              `強い剣道の選手である。`,
+              `アリスにとって本当にかっこいい。`,
+              `英語を話すのがとても上手である。`
+            ],
+            correctIndex: 3,
+            distractorNotes: [
+              `Koji is a very kind boy. と書かれています。`,
+              `He's a strong kendo player. と書かれています。`,
+              `He's really cool to me. と書かれています。`,
+              ``
+            ],
+            explanation: `アリスは Koji について「とても親切な少年（a very kind boy）」「強い剣道の選手（a strong kendo player）」「本当にかっこいい（really cool）」と述べていますが、英語が上手だとは書かれていません。`,
+            translation: `コウジはとても親切な少年です。強い剣道の選手で、私には本当にかっこいいです。`,
+            memo: `「書かれていないもの」を選ぶときは、本文に書いてある3つを消去法で消そう！`
+          },
+          {
+            id: `rd-q8`,
+            type: `fill`,
+            typeLabel: `読解・抜き出し`,
+            focus: `パッセージ C（雄太とアリスの会話）`,
+            prompt: `パッセージ C で、アリスが参加したいと思っているイベントはどこで開かれますか。本文中の英語2語をそのまま抜き出して入力しましょう。`,
+            sentence: `アリスが雄太を誘っているイベントの場所（the の後ろの2語）：at the (　　　　)`,
+            hint: `アリスの最後のセリフの at the ~ の後ろにある2語をそのまま抜き出そう。`,
+            acceptedAnswers: [`city gym`],
+            displayAnswer: `city gym`,
+            explanation: `アリスの最後の文に I want to join the event about Ao-i-Sora at the city gym.（市民体育館で開かれる『青い空』についてのイベントに参加したいです）と書かれています。`,
+            translation: `私は市民体育館で開かれる『青い空』のイベントに参加したいです。`,
+            memo: `where（どこ）を聞かれたら場所を表す前置詞（at / in）の後ろに注目！`
+          },
+          {
+            id: `rd-q9`,
+            type: `choice`,
+            typeLabel: `読解・文脈判断`,
+            focus: `パッセージ C（雄太とアリスの会話）`,
+            prompt: `パッセージ C で、雄太（Yuta）はマンガ『Ao-i-Sora』についてどう言っていますか。`,
+            sentence: `Yuta: Oh, I know that comic book, but I don't know about Koji.`,
+            hint: `but（しかし）の前と後ろで、知っていることと知らないことが分かれています。`,
+            options: [
+              `そのマンガのことは知っているが、Koji については知らない。`,
+              `そのマンガも Koji のこともまったく知らない。`,
+              `Koji のことはよく知っているが、そのマンガは読んだことがない。`,
+              `すでにそのイベントに参加したことがある。`
+            ],
+            correctIndex: 0,
+            distractorNotes: [
+              ``,
+              `I know that comic book（そのマンガ本は知っています）と言っています。`,
+              `知っているのはマンガ本で、知らないのが Koji です。`,
+              `イベントに参加したとは書かれていません。`
+            ],
+            explanation: `but（しかし）を使って「そのマンガ本は知っているけれど、Koji については知らない」と対比させています。but の前後の意味を正確にとらえるのがポイントです。`,
+            translation: `ああ、そのマンガ本は知っているけれど、コウジについては知らないよ。`,
+            memo: `A, but B ＝「AだけれどもB」（前後の対比に注意！）`
           }
         ]
       }
