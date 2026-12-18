@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中1英語 読解長文トレーニング（全3段階・v3）</title>
+  <title>中1英語 読解長文トレーニング（全3段階・v4）</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -406,6 +406,12 @@
       </div>
       <div class="vocab-grid" id="vocabGrid"></div>
     </section>
+
+    <!-- 下部ステージ切替ナビ -->
+    <div style="margin-top: 24px;">
+      <p style="font-size: 0.9rem; font-weight: 700; color: var(--muted); margin: 0 0 8px 4px;">問題を選択・切り替え</p>
+      <nav class="stage-nav" id="stageNavBottom"></nav>
+    </div>
   </div>
 
   <button class="fab-passage" onclick="document.getElementById('passageCard').scrollIntoView({behavior:'smooth'})">📖 本文を見る</button>
@@ -661,8 +667,7 @@
     }
 
     function renderStageNav() {
-      const nav = document.getElementById("stageNav");
-      nav.innerHTML = stages.map((st, idx) => {
+      const htmlContent = stages.map((st, idx) => {
         const active = idx === state.stageIdx ? "active" : "";
         const done = isStageDone(idx);
         return `
@@ -675,6 +680,10 @@
             <div class="s-meta">${st.meta}</div>
           </button>`;
       }).join("");
+      const navTop = document.getElementById("stageNav");
+      const navBottom = document.getElementById("stageNavBottom");
+      if (navTop) navTop.innerHTML = htmlContent;
+      if (navBottom) navBottom.innerHTML = htmlContent;
     }
 
     function renderPassage() {
