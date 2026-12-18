@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中1英語 読解長文トレーニング（Here We Go! Unit 1〜6 範囲）</title>
+  <title>中1英語 読解長文トレーニング（改善版 v2）</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --ink: #1e293b;
       --muted: #64748b;
@@ -20,6 +20,7 @@
       --accent: #0f766e;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
@@ -28,49 +29,67 @@
       line-height: 1.7;
     }
     .wrap {
-      max-width: 920px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 16px 88px;
     }
     header {
       background: linear-gradient(135deg, #1d4ed8, #0f766e);
       color: #fff;
       border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
-    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.93rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .badge {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
+
+    /* PC向け2カラムレイアウト（左に本文を固定） */
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .study-grid {
+        grid-template-columns: 44% 56%;
+      }
+      .passage-col {
+        position: sticky;
+        top: 16px;
+      }
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px 20px;
       margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     h2 {
       margin: 0 0 12px;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       border-left: 5px solid var(--primary);
       padding-left: 10px;
     }
     .passage {
-      font-size: 1.05rem;
-      line-height: 1.95;
+      font-size: 1.03rem;
+      line-height: 1.9;
       background: #fafcff;
       border: 1px solid #dbeafe;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
     }
     .sent {
       cursor: pointer;
@@ -85,17 +104,25 @@
     }
     .notes {
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
     .q-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
       background: #fff;
     }
     .q-title { font-weight: 700; margin-bottom: 8px; }
+    .q-stem {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 8px 0 10px;
+      font-weight: 600;
+    }
     .choices { display: grid; gap: 8px; margin: 10px 0; }
     .choice-btn {
       text-align: left;
@@ -105,32 +132,32 @@
       background: #f8fafc;
       color: var(--ink);
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       transition: all 0.15s;
     }
     .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .choice-btn.selected { border-color: var(--primary); background: #dbeafe; font-weight: 700; }
+    .choice-btn.selected-ok { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
+    .choice-btn.selected-ng { border-color: var(--ng); background: var(--ng-bg); font-weight: 700; }
     .write-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     input[type="text"] {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.97rem;
     }
     button.action {
-      padding: 9px 16px;
+      padding: 9px 15px;
       border: none;
       border-radius: 10px;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     button.action.secondary { background: #475569; }
     button.action.teal { background: var(--accent); }
-    button.action:disabled { opacity: 0.5; cursor: not-allowed; }
     .feedback {
       margin-top: 10px;
       padding: 12px 14px;
@@ -141,23 +168,28 @@
     .feedback.show { display: block; }
     .feedback.ok { background: var(--ok-bg); border: 1px solid #86efac; color: var(--ok); }
     .feedback.ng { background: var(--ng-bg); border: 1px solid #fca5a5; color: var(--ng); }
-    .feedback .exp { color: var(--ink); margin-top: 6px; }
+    .correct-ans {
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 6px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .exp { color: var(--ink); margin-top: 6px; }
     .locked-note {
       background: #fffbeb;
       border: 1px dashed #f59e0b;
       color: #92400e;
       padding: 14px;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
-    .syntax-box {
-      border-bottom: 1px dashed var(--border);
-      padding: 12px 0;
-    }
+    .syntax-box { border-bottom: 1px dashed var(--border); padding: 12px 0; }
     .syntax-box:last-child { border-bottom: none; }
     .syntax-en { font-weight: 700; color: #0f172a; }
-    .syntax-tag { font-size: 0.88rem; color: var(--accent); margin: 4px 0; }
-    .syntax-ja { font-size: 0.95rem; color: #334155; }
+    .syntax-tag { font-size: 0.87rem; color: var(--accent); margin: 4px 0; }
+    .syntax-ja { font-size: 0.94rem; color: #334155; }
     .audio-bar {
       display: flex;
       flex-wrap: wrap;
@@ -167,7 +199,7 @@
     }
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 12px;
     }
     .vocab-card {
@@ -176,19 +208,16 @@
       padding: 14px;
       background: #f8fafc;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.12s;
     }
-    .vocab-card:hover { transform: translateY(-2px); border-color: var(--primary); }
     .vocab-card.mastered { background: var(--ok-bg); border-color: #86efac; }
-    .vocab-en { font-weight: 700; font-size: 1.05rem; color: #1e3a8a; }
-    .vocab-ja { font-size: 0.94rem; margin-top: 4px; }
-    .vocab-ex { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+    .vocab-en { font-weight: 700; font-size: 1.03rem; color: #1e3a8a; }
+    .vocab-ja { font-size: 0.93rem; margin-top: 4px; }
+    .vocab-ex { font-size: 0.83rem; color: var(--muted); margin-top: 6px; }
     .vocab-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 10px;
-      gap: 6px;
     }
     .mini-btn {
       padding: 4px 9px;
@@ -210,71 +239,103 @@
       border-radius: 10px;
       font-weight: 700;
     }
+    /* スマホ向け：画面下の「本文へ戻る」ボタン */
+    .fab-passage {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      z-index: 50;
+    }
+    @media (min-width: 900px) {
+      .fab-passage { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>中1英語 読解長文トレーニング</h1>
-      <p>『Here We Go!』年間計画 26ページ目まで（Unit 1〜6 中心）・ジョイフルワーク連携</p>
+      <h1>中1英語 読解長文トレーニング（改善版）</h1>
+      <p>『Here We Go!』Unit 1〜6 範囲・誤答時の正答表示＆本文追従ハイライト対応</p>
       <div class="badge-row">
-        <span class="badge">3単現の -s / -es</span>
-        <span class="badge">like ~ing / want to ~</span>
-        <span class="badge">can / Let's / Don't</span>
-        <span class="badge">疑問詞・頻度チャンク</span>
+        <span class="badge">誤答時に正答表示</span>
+        <span class="badge">2カラム固定（PC）</span>
+        <span class="badge">再生時自動スクロール</span>
+        <span class="badge">語彙・チャンク暗記</span>
       </div>
     </header>
 
-    <!-- 1. 長文本文 -->
-    <section class="card">
-      <h2>1. 読解長文：Our New Music Club Member</h2>
-      <div class="passage" id="passage"></div>
-      <div class="notes">
-        ※注：<code>practice</code> 練習する <code>song</code> 歌 <code>concert</code> コンサート<br />
-        ※文をタップすると、その文から音声再生できます。
+    <div class="study-grid">
+      <!-- 左カラム：本文（PCではスクロールしても常に表示） -->
+      <div class="passage-col">
+        <section class="card" id="passageCard">
+          <h2>1. 読解長文：Our New Music Club Member</h2>
+          <div class="passage" id="passage"></div>
+          <div class="notes">
+            ※注：<code>practice</code> 練習する　<code>song</code> 歌　<code>concert</code> コンサート<br />
+            ※文をタップすると、その文から音声再生できます。
+          </div>
+          <div class="audio-bar" style="margin-top:12px;">
+            <button class="action teal" onclick="playAllAndScroll()">▶ 全文再生</button>
+            <button class="action secondary" onclick="stopSpeech()">⏹ 停止</button>
+            <select id="rateSelectTop" onchange="syncRate(this.value)">
+              <option value="0.8">0.8x</option>
+              <option value="1.0" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <!-- 2. 読解問題（1問ごとに解答・解説） -->
-    <section class="card">
-      <h2>2. 読解問題（タップ・書き込みで1問ごとに確認）</h2>
-      <div class="score-box">
-        <span id="scoreText">解答状況：0 / 5 問完了（正解：0）</span>
-        <button class="action secondary" onclick="resetQuiz()">やり直す</button>
+      <!-- 右カラム：問題 -->
+      <div>
+        <section class="card">
+          <h2>2. 読解問題（1問ごとに正誤・正答・解説を表示）</h2>
+          <div class="score-box">
+            <span id="scoreText">解答状況：0 / 5 問完了（正解：0）</span>
+            <button class="action secondary" onclick="resetQuiz()">やり直す</button>
+          </div>
+          <div id="questions"></div>
+        </section>
       </div>
-      <div id="questions"></div>
-    </section>
+    </div>
 
-    <!-- 3. 構文解説＆日本語訳（問題終了後に解放） -->
+    <!-- 3. 構文解説＆日本語訳 -->
     <section class="card" id="postSection">
       <h2>3. 構文解説＆日本語訳</h2>
       <div id="syntaxLocked" class="locked-note">
-        全5問に解答すると、構文解説と日本語訳が表示されます。（急ぐ場合は
-        <button class="mini-btn" onclick="forceUnlock()">今すぐ表示する</button>）
+        全5問に解答すると表示されます。（<button class="mini-btn" onclick="forceUnlock()">今すぐ表示する</button>）
       </div>
       <div id="syntaxContent" style="display:none;"></div>
     </section>
 
     <!-- 4. 全文音声再生 -->
     <section class="card" id="audioSection">
-      <h2>4. 全文音声再生（シャドーイング・音読練習）</h2>
+      <h2>4. 全文音声再生（押すと本文へ自動スクロール＆追従）</h2>
       <div id="audioLocked" class="locked-note">
         長文問題終了後に利用できます（上の「今すぐ表示する」からも解放可能）。
       </div>
       <div id="audioControls" style="display:none;">
         <div class="audio-bar">
-          <button class="action teal" id="playBtn" onclick="playAll()">▶ 全文再生</button>
+          <button class="action teal" onclick="playAllAndScroll()">▶ 全文再生（本文へ移動）</button>
           <button class="action secondary" onclick="pauseSpeech()">⏸ 一時停止</button>
           <button class="action secondary" onclick="stopSpeech()">⏹ 停止</button>
           <label>速度：
-            <select id="rateSelect">
+            <select id="rateSelectBottom" onchange="syncRate(this.value)">
               <option value="0.8">0.8x（ゆっくり）</option>
               <option value="1.0" selected>1.0x（標準）</option>
               <option value="1.15">1.15x（少し速め）</option>
             </select>
           </label>
         </div>
-        <p class="notes" id="speechStatus">※ブラウザの音声合成（Web Speech API）を使用します。音が出ない場合は端末の音量・英語音声設定を確認してください。</p>
+        <p class="notes" id="speechStatus">※ブラウザの音声合成（Web Speech API）を使用します。</p>
       </div>
     </section>
 
@@ -288,6 +349,8 @@
       <div class="vocab-grid" id="vocabGrid"></div>
     </section>
   </div>
+
+  <button class="fab-passage" onclick="document.getElementById('passageCard').scrollIntoView({behavior:'smooth'})">📖 本文を見る</button>
 
   <script>
     const sentences = [
@@ -318,7 +381,7 @@
       {
         en: "Does he play the piano, too? No, he doesn't.",
         tag: "3単現の疑問文 Does he play ~?（原形） / 否定応答 No, he doesn't.",
-        ja: "彼もピアノを弾きますか？ いいえ、弾きません。"
+        ja: "彼もピアノを弾きますか？　いいえ、弾きません。"
       },
       {
         en: "On weekends, he wants to sing with us in the music room.",
@@ -343,22 +406,26 @@
           "ウ 音楽クラブの先生で、歌うことが嫌い。"
         ],
         answer: 0,
+        answerText: "ア 大阪出身で、ギターを弾くことが好き。",
         exp: "第2文に He is from Osaka, and he likes singing and playing the guitar. とあります。"
       },
       {
         id: 2,
         type: "choice",
-        q: "Q2. 空所に入る最も適切な語を選びなさい：Does Kenji (  ) the piano?",
+        q: "Q2. 空所に入る最も適切な語を選びなさい：Does Kenji (　　) the piano?",
         choices: ["ア plays", "イ play", "ウ playing"],
         answer: 1,
+        answerText: "イ play",
         exp: "Does の後ろは動詞の原形 play を使います。3単現の -s は付けません。"
       },
       {
         id: 3,
         type: "write",
-        q: "Q3. ケンジは週末に何をしたいと言っていますか？本文のチャンクを使って英語で書きなさい（例：sing with us）。",
-        accept: ["sing with us", "to sing with us", "he wants to sing with us"],
-        exp: "wants to sing with us in the music room「音楽室で私たちと一緒に歌いたい」が根拠です。"
+        q: "Q3. 次の質問に答える英文が完成するように、空所に入る英語3語を書きなさい。",
+        stem: "質問：What does Kenji want to do on weekends?<br>答え：He wants to (　　　　　　) in the music room.",
+        accept: ["sing with us"],
+        answerText: "sing with us（全文：He wants to sing with us in the music room.）",
+        exp: "本文の He wants to sing with us in the music room. に対応します。英語で答えるときは主語（He）と動詞（wants to）をそのまま残した自然な文で答えます。"
       },
       {
         id: 4,
@@ -366,13 +433,15 @@
         q: "Q4. 「週末には」を表すチャンクとして正しいものを選びなさい。",
         choices: ["ア in weekends", "イ at weekends", "ウ on weekends"],
         answer: 2,
-        exp: "曜日や週末（weekends）には前置詞 on を使います（ジョイフルワーク頻出）。"
+        answerText: "ウ on weekends",
+        exp: "曜日や週末（weekends）には前置詞 on を使います。"
       },
       {
         id: 5,
         type: "write",
-        q: "Q5. 「遅れないでください」を表す本文中の表現を書きなさい。",
+        q: "Q5. 「遅れないでください」を表す本文中の英語を書きなさい。",
         accept: ["please don't be late", "don't be late", "please do not be late"],
+        answerText: "Please don't be late.（または Don't be late.）",
         exp: "be動詞の否定命令文は Don't be + 形容詞 です。"
       }
     ];
@@ -390,10 +459,16 @@
 
     const state = {
       answers: {},
-      unlocked: false,
+      rate: 1.0,
       vocabMask: false,
       mastered: new Set()
     };
+
+    function syncRate(val) {
+      state.rate = parseFloat(val);
+      document.getElementById("rateSelectTop").value = val;
+      document.getElementById("rateSelectBottom").value = val;
+    }
 
     function renderPassage() {
       const el = document.getElementById("passage");
@@ -406,15 +481,16 @@
       const root = document.getElementById("questions");
       root.innerHTML = questions.map(q => {
         const res = state.answers[q.id];
-        let body = "";
+        let body = q.stem ? `<div class="q-stem">${q.stem}</div>` : "";
         if (q.type === "choice") {
-          body = `<div class="choices">` + q.choices.map((c, idx) => {
-            const sel = res && res.raw === idx ? "selected" : "";
-            return `<button class="choice-btn ${sel}" onclick="checkChoice(${q.id}, ${idx})">${c}</button>`;
+          body += `<div class="choices">` + q.choices.map((c, idx) => {
+            let cls = "";
+            if (res && res.raw === idx) cls = res.ok ? "selected-ok" : "selected-ng";
+            return `<button class="choice-btn ${cls}" onclick="checkChoice(${q.id}, ${idx})">${c}</button>`;
           }).join("") + `</div>`;
         } else {
           const val = res ? res.raw : "";
-          body = `
+          body += `
             <div class="write-row">
               <input type="text" id="input-${q.id}" value="${val}" placeholder="ここに英語を入力" />
               <button class="action" onclick="checkWrite(${q.id})">判定・解説</button>
@@ -422,7 +498,9 @@
         }
         const fbClass = res ? (res.ok ? "show ok" : "show ng") : "";
         const fbText = res
-          ? `<strong>${res.ok ? "正解！" : "要確認"}</strong><div class="exp">${q.exp}</div>`
+          ? `<strong>${res.ok ? "正解！" : "不正解"}</strong>
+             <div class="correct-ans">正答：${q.answerText}</div>
+             <div class="exp">${q.exp}</div>`
           : "";
         return `
           <div class="q-item">
@@ -443,9 +521,11 @@
 
     function checkWrite(id) {
       const q = questions.find(x => x.id === id);
-      const raw = (document.getElementById(`input-${id}`).value || "").trim().toLowerCase().replace(/\s+/g, " ");
-      const ok = q.accept.includes(raw);
-      state.answers[id] = { raw: document.getElementById(`input-${id}`).value, ok };
+      const inputEl = document.getElementById(`input-${id}`);
+      const rawDisplay = (inputEl.value || "").trim();
+      const normalized = rawDisplay.toLowerCase().replace(/[.,!?]+$/g, "").replace(/\s+/g, " ");
+      const ok = q.accept.includes(normalized);
+      state.answers[id] = { raw: rawDisplay, ok };
       renderQuestions();
       checkUnlock();
     }
@@ -463,12 +543,9 @@
       }
     }
 
-    function forceUnlock() {
-      unlockPostSections();
-    }
+    function forceUnlock() { unlockPostSections(); }
 
     function unlockPostSections() {
-      state.unlocked = true;
       document.getElementById("syntaxLocked").style.display = "none";
       document.getElementById("syntaxContent").style.display = "block";
       document.getElementById("syntaxContent").innerHTML = syntaxData.map(item => `
@@ -484,7 +561,6 @@
 
     function resetQuiz() {
       state.answers = {};
-      state.unlocked = false;
       document.getElementById("syntaxLocked").style.display = "block";
       document.getElementById("syntaxContent").style.display = "none";
       document.getElementById("audioLocked").style.display = "block";
@@ -493,7 +569,6 @@
       renderQuestions();
     }
 
-    // 音声再生
     let currentIdx = 0;
     let isPlaying = false;
 
@@ -501,8 +576,9 @@
       document.querySelectorAll(".sent").forEach(el => el.classList.remove("active"));
     }
 
-    function playAll() {
-      playFrom(0);
+    function playAllAndScroll() {
+      document.getElementById("passageCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => playFrom(0), 250);
     }
 
     function playFrom(idx) {
@@ -523,15 +599,14 @@
       }
       clearHighlight();
       const target = document.getElementById(`sent-${currentIdx}`);
-      if (target) target.classList.add("active");
-
+      if (target) {
+        target.classList.add("active");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       const utter = new SpeechSynthesisUtterance(sentences[currentIdx]);
       utter.lang = "en-US";
-      utter.rate = parseFloat(document.getElementById("rateSelect").value || "1.0");
-      utter.onend = () => {
-        currentIdx++;
-        speakNext();
-      };
+      utter.rate = state.rate;
+      utter.onend = () => { currentIdx++; speakNext(); };
       utter.onerror = () => stopSpeech();
       window.speechSynthesis.speak(utter);
     }
@@ -544,9 +619,7 @@
 
     function stopSpeech() {
       isPlaying = false;
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       clearHighlight();
     }
 
