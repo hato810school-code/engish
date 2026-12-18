@@ -40,11 +40,20 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
+        .card--reading {
+            border-left-color: #2b6cb0;
+        }
+        .card--dialogue {
+            border-left-color: #2f855a;
+        }
         .card-title {
             font-size: 1.15rem;
             font-weight: bold;
             color: #2b6cb0;
             margin: 0 0 6px 0;
+        }
+        .card--dialogue .card-title {
+            color: #276749;
         }
         .card-desc {
             font-size: 0.9rem;
@@ -64,9 +73,13 @@
             <div class="card-title">中学1年英語 参考書＆インタラクティブ問題集</div>
             <p class="card-desc">解説付きの参考書と演習ができる問題集</p>
         </a>
-        <a class="card" href="./読解長文1.html">
+        <a class="card card--reading" href="./読解長文1.html">
             <div class="card-title">読解長文1</div>
-            <p class="card-desc">中学1年レベルの長文読解演習</p>
+            <p class="card-desc">全3段階（基本・標準・応用）の長文読解トレーニング・音声付き</p>
+        </a>
+        <a class="card card--dialogue" href="./対話長文1.html">
+            <div class="card-title">対話長文1</div>
+            <p class="card-desc">会話文ベースのリスニング・読解トレーニング</p>
         </a>
     </div>
 </body>
