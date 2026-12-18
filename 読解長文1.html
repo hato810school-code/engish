@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中1英語 読解長文トレーニング（改善版 v2）</title>
+  <title>中1英語 読解長文トレーニング（全3段階・v3）</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -29,20 +29,20 @@
       line-height: 1.7;
     }
     .wrap {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 18px 16px 88px;
+      padding: 18px 16px 96px;
     }
     header {
       background: linear-gradient(135deg, #1d4ed8, #0f766e);
       color: #fff;
       border-radius: 16px;
       padding: 20px 24px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
     header h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    header p { margin: 0; opacity: 0.92; font-size: 0.93rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .badge {
       background: rgba(255,255,255,0.18);
@@ -52,7 +52,51 @@
       font-size: 0.78rem;
     }
 
-    /* PC向け2カラムレイアウト（左に本文を固定） */
+    /* ステージ切替ナビ */
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .stage-nav { grid-template-columns: 1fr; }
+    }
+    .stage-tab {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--ink);
+    }
+    .stage-tab:hover { border-color: var(--primary); }
+    .stage-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .stage-tab .s-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stage-tab .s-title { font-weight: 700; font-size: 0.98rem; margin-top: 2px; }
+    .stage-tab .s-meta { font-size: 0.8rem; color: var(--muted); }
+    .done-pill {
+      background: var(--ok);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.72rem;
+    }
+
+    /* PC向け2カラムレイアウト */
     .study-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -60,13 +104,8 @@
       align-items: start;
     }
     @media (min-width: 900px) {
-      .study-grid {
-        grid-template-columns: 44% 56%;
-      }
-      .passage-col {
-        position: sticky;
-        top: 16px;
-      }
+      .study-grid { grid-template-columns: 44% 56%; }
+      .passage-col { position: sticky; top: 16px; }
     }
 
     .card {
@@ -158,6 +197,24 @@
     }
     button.action.secondary { background: #475569; }
     button.action.teal { background: var(--accent); }
+    button.action.next-btn {
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      padding: 12px 22px;
+      font-size: 1rem;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+    .next-stage-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
     .feedback {
       margin-top: 10px;
       padding: 12px 14px;
@@ -171,7 +228,7 @@
     .correct-ans {
       margin-top: 6px;
       padding: 6px 10px;
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.85);
       border-radius: 6px;
       color: #0f172a;
       font-weight: 700;
@@ -239,7 +296,6 @@
       border-radius: 10px;
       font-weight: 700;
     }
-    /* スマホ向け：画面下の「本文へ戻る」ボタン */
     .fab-passage {
       position: fixed;
       right: 16px;
@@ -262,26 +318,27 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>中1英語 読解長文トレーニング（改善版）</h1>
-      <p>『Here We Go!』Unit 1〜6 範囲・誤答時の正答表示＆本文追従ハイライト対応</p>
+      <h1>中1英語 読解長文トレーニング（全3段階・ステップアップ版）</h1>
+      <p>『Here We Go!』年間計画26ページ目まで（Unit 1〜6 範囲）・難度が少しずつ上がる3つの長文を連続演習</p>
       <div class="badge-row">
+        <span class="badge">STEP 1 基本（約55語）</span>
+        <span class="badge">STEP 2 標準（約80語）</span>
+        <span class="badge">STEP 3 応用（約105語）</span>
         <span class="badge">誤答時に正答表示</span>
-        <span class="badge">2カラム固定（PC）</span>
-        <span class="badge">再生時自動スクロール</span>
-        <span class="badge">語彙・チャンク暗記</span>
+        <span class="badge">音声自動スクロール</span>
       </div>
     </header>
 
+    <!-- ステージ切替 -->
+    <nav class="stage-nav" id="stageNav"></nav>
+
     <div class="study-grid">
-      <!-- 左カラム：本文（PCではスクロールしても常に表示） -->
+      <!-- 左カラム：本文（PCでは固定表示） -->
       <div class="passage-col">
         <section class="card" id="passageCard">
-          <h2>1. 読解長文：Our New Music Club Member</h2>
+          <h2 id="passageHeading">1. 読解長文</h2>
           <div class="passage" id="passage"></div>
-          <div class="notes">
-            ※注：<code>practice</code> 練習する　<code>song</code> 歌　<code>concert</code> コンサート<br />
-            ※文をタップすると、その文から音声再生できます。
-          </div>
+          <div class="notes" id="passageNotes"></div>
           <div class="audio-bar" style="margin-top:12px;">
             <button class="action teal" onclick="playAllAndScroll()">▶ 全文再生</button>
             <button class="action secondary" onclick="stopSpeech()">⏹ 停止</button>
@@ -300,9 +357,10 @@
           <h2>2. 読解問題（1問ごとに正誤・正答・解説を表示）</h2>
           <div class="score-box">
             <span id="scoreText">解答状況：0 / 5 問完了（正解：0）</span>
-            <button class="action secondary" onclick="resetQuiz()">やり直す</button>
+            <button class="action secondary" onclick="resetCurrentStage()">この長文をやり直す</button>
           </div>
           <div id="questions"></div>
+          <div id="nextStageContainer"></div>
         </section>
       </div>
     </div>
@@ -311,7 +369,7 @@
     <section class="card" id="postSection">
       <h2>3. 構文解説＆日本語訳</h2>
       <div id="syntaxLocked" class="locked-note">
-        全5問に解答すると表示されます。（<button class="mini-btn" onclick="forceUnlock()">今すぐ表示する</button>）
+        この長文の全問に解答すると表示されます。（<button class="mini-btn" onclick="forceUnlock()">今すぐ表示する</button>）
       </div>
       <div id="syntaxContent" style="display:none;"></div>
     </section>
@@ -341,9 +399,9 @@
 
     <!-- 5. 語彙・チャンク暗記 -->
     <section class="card">
-      <h2>5. 語彙・チャンク暗記（タップで日英切替 / 覚えたらチェック）</h2>
+      <h2>5. 語彙・チャンク暗記（この長文の重要表現）</h2>
       <div class="score-box">
-        <span id="vocabProgress">暗記済み：0 / 8</span>
+        <span id="vocabProgress">暗記済み：0 / 0</span>
         <button class="action secondary" onclick="toggleAllVocab()">日英表示を切替</button>
       </div>
       <div class="vocab-grid" id="vocabGrid"></div>
@@ -353,134 +411,287 @@
   <button class="fab-passage" onclick="document.getElementById('passageCard').scrollIntoView({behavior:'smooth'})">📖 本文を見る</button>
 
   <script>
-    const sentences = [
-      "Kenji is a new student in our music club.",
-      "He is from Osaka, and he likes singing and playing the guitar.",
-      "He practices the guitar every day after school.",
-      "Does he play the piano, too? No, he doesn't.",
-      "On weekends, he wants to sing with us in the music room.",
-      "Please don't be late, and let's make a great concert!"
-    ];
-
-    const syntaxData = [
+    const stages = [
       {
-        en: "Kenji is a new student in our music club.",
-        tag: "[S] Kenji [V] is [C] a new student [場所] in our music club",
-        ja: "ケンジは私たちの音楽クラブの新入部員です。"
+        id: 0,
+        label: "STEP 1（基本）",
+        title: "Our New Music Club Member",
+        meta: "約55語 / 3単現・like ~ing・want to",
+        notes: "※注：<code>practice</code> 練習する　<code>concert</code> コンサート<br>※文をタップすると、その文から音声再生できます。",
+        sentences: [
+          "Kenji is a new student in our music club.",
+          "He is from Osaka, and he likes singing and playing the guitar.",
+          "He practices the guitar every day after school.",
+          "Does he play the piano, too? No, he doesn't.",
+          "On weekends, he wants to sing with us in the music room.",
+          "Please don't be late, and let's make a great concert!"
+        ],
+        syntax: [
+          { en: "Kenji is a new student in our music club.", tag: "[S] Kenji [V] is [C] a new student [場所] in our music club", ja: "ケンジは私たちの音楽クラブの新入部員です。" },
+          { en: "He is from Osaka, and he likes singing and playing the guitar.", tag: "be from ~（〜出身） / like + -ing（〜することが好き）", ja: "彼は大阪出身で、歌うこととギターを弾くことが好きです。" },
+          { en: "He practices the guitar every day after school.", tag: "3単現 practices / the + 楽器名 / every day after school", ja: "彼は放課後、毎日ギターを練習します。" },
+          { en: "Does he play the piano, too? No, he doesn't.", tag: "Does he play ~?（原形） / 否定応答 No, he doesn't.", ja: "彼もピアノを弾きますか？　いいえ、弾きません。" },
+          { en: "On weekends, he wants to sing with us in the music room.", tag: "on weekends（週末には） / want to + 動詞の原形", ja: "週末には、彼は音楽室で私たちと一緒に歌いたがっています。" },
+          { en: "Please don't be late, and let's make a great concert!", tag: "否定命令 Don't be late / Let's + 原形（〜しよう）", ja: "遅れないでくださいね。そして、すばらしいコンサートを作りましょう！" }
+        ],
+        questions: [
+          {
+            id: 1, type: "choice",
+            q: "Q1. ケンジについて、本文の内容と合うものを選びなさい。",
+            choices: ["ア 大阪出身で、ギターを弾くことが好き。", "イ 福岡出身で、ピアノを毎日練習している。", "ウ 音楽クラブの先生で、歌うことが嫌い。"],
+            answer: 0, answerText: "ア 大阪出身で、ギターを弾くことが好き。",
+            exp: "第2文に He is from Osaka, and he likes singing and playing the guitar. とあります。"
+          },
+          {
+            id: 2, type: "choice",
+            q: "Q2. 空所に入る最も適切な語を選びなさい：Does Kenji (　　) the piano?",
+            choices: ["ア plays", "イ play", "ウ playing"],
+            answer: 1, answerText: "イ play",
+            exp: "Does の後ろは動詞の原形 play を使います。3単現の -s は付けません。"
+          },
+          {
+            id: 3, type: "write",
+            q: "Q3. 次の質問に答える英文が完成するように、空所に入る英語3語を書きなさい。",
+            stem: "質問：What does Kenji want to do on weekends?<br>答え：He wants to (　　　　　　) in the music room.",
+            accept: ["sing with us"],
+            answerText: "sing with us（全文：He wants to sing with us in the music room.）",
+            exp: "本文の He wants to sing with us in the music room. に対応します。"
+          },
+          {
+            id: 4, type: "choice",
+            q: "Q4. 「週末には」を表すチャンクとして正しいものを選びなさい。",
+            choices: ["ア in weekends", "イ at weekends", "ウ on weekends"],
+            answer: 2, answerText: "ウ on weekends",
+            exp: "曜日や週末（weekends）には前置詞 on を使います。"
+          },
+          {
+            id: 5, type: "write",
+            q: "Q5. 「遅れないでください」を表す本文中の英語を書きなさい。",
+            accept: ["please don't be late", "don't be late", "please do not be late"],
+            answerText: "Please don't be late.（または Don't be late.）",
+            exp: "be動詞の否定命令文は Don't be + 形容詞 です。"
+          }
+        ],
+        vocab: [
+          { en: "be from ~", ja: "〜出身である", ex: "He is from Osaka." },
+          { en: "like ~ing", ja: "〜することが好きだ", ex: "He likes singing." },
+          { en: "every day", ja: "毎日", ex: "I practice every day." },
+          { en: "after school", ja: "放課後に", ex: "We meet after school." },
+          { en: "on weekends", ja: "週末には", ex: "On weekends, I read books." },
+          { en: "want to ~", ja: "〜したい", ex: "He wants to sing with us." },
+          { en: "don't be late", ja: "遅れないで", ex: "Please don't be late." },
+          { en: "let's ~", ja: "〜しよう", ex: "Let's make a great concert!" }
+        ]
       },
-      {
-        en: "He is from Osaka, and he likes singing and playing the guitar.",
-        tag: "be from ~（〜出身） / like + -ing（〜することが好き）",
-        ja: "彼は大阪出身で、歌うこととギターを弾くことが好きです。"
-      },
-      {
-        en: "He practices the guitar every day after school.",
-        tag: "3単現 practices / 楽器は the + 楽器名 / every day after school",
-        ja: "彼は放課後、毎日ギターを練習します。"
-      },
-      {
-        en: "Does he play the piano, too? No, he doesn't.",
-        tag: "3単現の疑問文 Does he play ~?（原形） / 否定応答 No, he doesn't.",
-        ja: "彼もピアノを弾きますか？　いいえ、弾きません。"
-      },
-      {
-        en: "On weekends, he wants to sing with us in the music room.",
-        tag: "on weekends（週末には） / want to + 動詞の原形（〜したい）",
-        ja: "週末には、彼は音楽室で私たちと一緒に歌いたがっています。"
-      },
-      {
-        en: "Please don't be late, and let's make a great concert!",
-        tag: "否定命令 Don't be late（遅れないで） / Let's + 原形（〜しよう）",
-        ja: "遅れないでくださいね。そして、すばらしいコンサートを作りましょう！"
-      }
-    ];
-
-    const questions = [
       {
         id: 1,
-        type: "choice",
-        q: "Q1. ケンジについて、本文の内容と合うものを選びなさい。",
-        choices: [
-          "ア 大阪出身で、ギターを弾くことが好き。",
-          "イ 福岡出身で、ピアノを毎日練習している。",
-          "ウ 音楽クラブの先生で、歌うことが嫌い。"
+        label: "STEP 2（標準）",
+        title: "After School at Our School",
+        meta: "約80語 / Where・When・施設・頻度",
+        notes: "※注：<code>science lab</code> 理科実験室　<code>cafeteria</code> 食堂　<code>usually</code> ふだん<br>※文をタップすると、その文から音声再生できます。",
+        sentences: [
+          "My friend Yumi is on the basketball team.",
+          "She usually practices in the gym after school.",
+          "Where does she have lunch? She eats in the cafeteria with her friends.",
+          "Our science lab is next to the cafeteria on the first floor.",
+          "On Mondays, Yumi goes to the library to read science books.",
+          "She doesn't watch TV on Mondays because she studies hard.",
+          "When is her next game? It is next Saturday!"
         ],
-        answer: 0,
-        answerText: "ア 大阪出身で、ギターを弾くことが好き。",
-        exp: "第2文に He is from Osaka, and he likes singing and playing the guitar. とあります。"
+        syntax: [
+          { en: "My friend Yumi is on the basketball team.", tag: "be on the ~ team（〜部に所属している）", ja: "私の友達のユミはバスケットボール部に入っています。" },
+          { en: "She usually practices in the gym after school.", tag: "頻度副詞 usually（一般動詞の前） / in the gym", ja: "彼女はふだん放課後に体育館で練習します。" },
+          { en: "Where does she have lunch? She eats in the cafeteria with her friends.", tag: "場所をたずねる Where does ~? / have lunch", ja: "彼女はどこで昼食をとりますか？ 友達と食堂で食べます。" },
+          { en: "Our science lab is next to the cafeteria on the first floor.", tag: "next to ~（〜の隣に） / on the first floor（1階に）", ja: "私たちの理科実験室は1階の食堂の隣にあります。" },
+          { en: "On Mondays, Yumi goes to the library to read science books.", tag: "On Mondays（毎週月曜日に） / go to the library", ja: "毎週月曜日、ユミは理科の本を読むために図書館へ行きます。" },
+          { en: "She doesn't watch TV on Mondays because she studies hard.", tag: "3単現の否定 doesn't watch / study hard（一生懸命勉強する）", ja: "彼女は一生懸命勉強するので、月曜日はテレビを見ません。" },
+          { en: "When is her next game? It is next Saturday!", tag: "時をたずねる When is ~? / next Saturday", ja: "彼女の次の試合はいつですか？ 次の土曜日です！" }
+        ],
+        questions: [
+          {
+            id: 1, type: "choice",
+            q: "Q1. ユミがふだん昼食をとる場所はどこですか。",
+            choices: ["ア 体育館（the gym）", "イ 食堂（the cafeteria）", "ウ 図書館（the library）"],
+            answer: 1, answerText: "イ 食堂（the cafeteria）",
+            exp: "第3文に She eats in the cafeteria with her friends. とあります。"
+          },
+          {
+            id: 2, type: "choice",
+            q: "Q2. 理科実験室（science lab）の場所について正しいものを選びなさい。",
+            choices: ["ア 2階の図書館の隣にある。", "イ 1階の食堂の隣にある。", "ウ 体育館の隣にある。"],
+            answer: 1, answerText: "イ 1階の食堂の隣にある。",
+            exp: "next to the cafeteria on the first floor「1階の食堂の隣」が正解です。"
+          },
+          {
+            id: 3, type: "write",
+            q: "Q3. 「ユミの次の試合はいつですか？」に対する英文を完成させなさい。",
+            stem: "質問：When is Yumi's next game?<br>答え：It is (　　　　　　).",
+            accept: ["next saturday"],
+            answerText: "next Saturday（全文：It is next Saturday!）",
+            exp: "最終文に It is next Saturday! とあります。"
+          },
+          {
+            id: 4, type: "choice",
+            q: "Q4. 空所に入る正しい語を選びなさい：She doesn't (　　) TV on Mondays.",
+            choices: ["ア watches", "イ watching", "ウ watch"],
+            answer: 2, answerText: "ウ watch",
+            exp: "doesn't の後ろは動詞の原形 watch になります。"
+          },
+          {
+            id: 5, type: "write",
+            q: "Q5. 「彼女はバスケットボール部に入っています」の「〜部に入っている」にあたる英語（on から始まる4語）を書きなさい。",
+            accept: ["on the basketball team"],
+            answerText: "on the basketball team（全文：She is on the basketball team.）",
+            exp: "運動部に入っている場合は be on the ~ team を使います。"
+          }
+        ],
+        vocab: [
+          { en: "be on the ~ team", ja: "〜部に入っている", ex: "Yumi is on the basketball team." },
+          { en: "usually", ja: "ふだん、いつもは", ex: "She usually practices in the gym." },
+          { en: "next to ~", ja: "〜の隣に", ex: "The lab is next to the cafeteria." },
+          { en: "on the first floor", ja: "1階に", ex: "My classroom is on the first floor." },
+          { en: "on Mondays", ja: "毎週月曜日に", ex: "He studies English on Mondays." },
+          { en: "watch TV", ja: "テレビを見る", ex: "She doesn't watch TV." },
+          { en: "study hard", ja: "一生懸命勉強する", ex: "She studies hard every day." },
+          { en: "When is ~?", ja: "〜はいつですか？", ex: "When is her next game?" }
+        ]
       },
       {
         id: 2,
-        type: "choice",
-        q: "Q2. 空所に入る最も適切な語を選びなさい：Does Kenji (　　) the piano?",
-        choices: ["ア plays", "イ play", "ウ playing"],
-        answer: 1,
-        answerText: "イ play",
-        exp: "Does の後ろは動詞の原形 play を使います。3単現の -s は付けません。"
-      },
-      {
-        id: 3,
-        type: "write",
-        q: "Q3. 次の質問に答える英文が完成するように、空所に入る英語3語を書きなさい。",
-        stem: "質問：What does Kenji want to do on weekends?<br>答え：He wants to (　　　　　　) in the music room.",
-        accept: ["sing with us"],
-        answerText: "sing with us（全文：He wants to sing with us in the music room.）",
-        exp: "本文の He wants to sing with us in the music room. に対応します。英語で答えるときは主語（He）と動詞（wants to）をそのまま残した自然な文で答えます。"
-      },
-      {
-        id: 4,
-        type: "choice",
-        q: "Q4. 「週末には」を表すチャンクとして正しいものを選びなさい。",
-        choices: ["ア in weekends", "イ at weekends", "ウ on weekends"],
-        answer: 2,
-        answerText: "ウ on weekends",
-        exp: "曜日や週末（weekends）には前置詞 on を使います。"
-      },
-      {
-        id: 5,
-        type: "write",
-        q: "Q5. 「遅れないでください」を表す本文中の英語を書きなさい。",
-        accept: ["please don't be late", "don't be late", "please do not be late"],
-        answerText: "Please don't be late.（または Don't be late.）",
-        exp: "be動詞の否定命令文は Don't be + 形容詞 です。"
+        label: "STEP 3（応用）",
+        title: "A Special Friend from Canada",
+        meta: "約105語 / Who・What time・How many・推測",
+        notes: "※注：<code>comic book</code> マンガ本　<code>interested in</code> 〜に興味がある　<code>favorite</code> お気に入りの<br>※文をタップすると、その文から音声再生できます。",
+        sentences: [
+          "Who is that boy near the entrance? He is Tom, a new student from Canada.",
+          "Tom is very friendly and kind, and he is interested in Japanese culture.",
+          "He likes Japanese comic books and reads them every night.",
+          "How many comic books does he have? He has about forty!",
+          "He gets up at six thirty every morning and walks to school with me.",
+          "He can speak English well, and he wants to learn more Japanese.",
+          "Does he play soccer? No, he doesn't, but he can play baseball very well.",
+          "What time does the bus come? Let's check the timetable and go home together!"
+        ],
+        syntax: [
+          { en: "Who is that boy near the entrance? He is Tom, a new student from Canada.", tag: "Who is ~?（誰ですか） / near the entrance（入口の近くに）", ja: "入口の近くにいるあの男の子は誰ですか？ 彼はカナダからの転校生のトムです。" },
+          { en: "Tom is very friendly and kind, and he is interested in Japanese culture.", tag: "be interested in ~（〜に興味がある）", ja: "トムはとても親しみやすく親切で、日本文化に興味があります。" },
+          { en: "He likes Japanese comic books and reads them every night.", tag: "3単現 likes / reads / 代名詞 them = Japanese comic books", ja: "彼は日本のマンガ本が好きで、毎晩それを読みます。" },
+          { en: "How many comic books does he have? He has about forty!", tag: "How many + 複数名詞 does ~ have? / about forty（約40冊）", ja: "彼は何冊のマンガ本を持っていますか？ 約40冊持っています！" },
+          { en: "He gets up at six thirty every morning and walks to school with me.", tag: "get up（起きる） / at + 時刻 / walk to school", ja: "彼は毎朝6時30分に起き、私と一緒に歩いて学校へ行きます。" },
+          { en: "He can speak English well, and he wants to learn more Japanese.", tag: "can + 原形 / want to + 原形", ja: "彼は英語を上手に話せ、もっと日本語を学びたがっています。" },
+          { en: "Does he play soccer? No, he doesn't, but he can play baseball very well.", tag: "Does he play ~? / 対比の but / play baseball very well", ja: "彼はサッカーをしますか？ いいえ、しませんが、野球がとても上手です。" },
+          { en: "What time does the bus come? Let's check the timetable and go home together!", tag: "What time does ~?（何時に） / Let's + 原形", ja: "バスは何時に来ますか？ 時刻表を確認して、一緒に帰りましょう！" }
+        ],
+        questions: [
+          {
+            id: 1, type: "choice",
+            q: "Q1. 第3文の下線部 them が指すものとして最も適切なものを選びなさい。",
+            choices: ["ア 英語の本", "イ 日本のマンガ本", "ウ 学校の友達"],
+            answer: 1, answerText: "イ 日本のマンガ本（Japanese comic books）",
+            exp: "直前の Japanese comic books（複数形）を代名詞 them で受けています。"
+          },
+          {
+            id: 2, type: "choice",
+            q: "Q2. トムについて、本文の内容と一致するものはどれですか。",
+            choices: [
+              "ア カナダ出身で、野球よりもサッカーが上手。",
+              "イ 毎朝6時30分に起きて、歩いて登校している。",
+              "ウ 日本のマンガ本を約14冊持っている。"
+            ],
+            answer: 1, answerText: "イ 毎朝6時30分に起きて、歩いて登校している。",
+            exp: "He gets up at six thirty every morning and walks to school with me. と一致します（forty は40）。"
+          },
+          {
+            id: 3, type: "write",
+            q: "Q3. 次の質問に答える英文が完成するように、空所に入る英語2語を書きなさい。",
+            stem: "質問：How many comic books does Tom have?<br>答え：He has (　　　　　　) comic books.",
+            accept: ["about forty", "about 40"],
+            answerText: "about forty（または about 40）",
+            exp: "第4文に He has about forty! とあります。"
+          },
+          {
+            id: 4, type: "choice",
+            q: "Q4. 「〜に興味がある」を表すチャンクとして正しいものを選びなさい。",
+            choices: ["ア is interested at", "イ is interested on", "ウ is interested in"],
+            answer: 2, answerText: "ウ is interested in",
+            exp: "be interested in ~ は Unit 3〜6 でも最頻出の連語です。"
+          },
+          {
+            id: 5, type: "write",
+            q: "Q5. 「バスは何時に来ますか？」を表す本文中の疑問文（?を除く7語）を書きなさい。",
+            accept: ["what time does the bus come"],
+            answerText: "What time does the bus come?",
+            exp: "Daily Life 3 の重要表現 What time does ~? を使います。"
+          }
+        ],
+        vocab: [
+          { en: "near the entrance", ja: "入口の近くに", ex: "Who is that boy near the entrance?" },
+          { en: "be interested in ~", ja: "〜に興味がある", ex: "He is interested in Japanese culture." },
+          { en: "how many ~?", ja: "いくつの〜？", ex: "How many comic books does he have?" },
+          { en: "about forty", ja: "約40", ex: "He has about forty books." },
+          { en: "get up at ~", ja: "〜時に起きる", ex: "He gets up at six thirty." },
+          { en: "walk to school", ja: "歩いて学校へ行く", ex: "He walks to school with me." },
+          { en: "want to learn", ja: "学びたい", ex: "He wants to learn more Japanese." },
+          { en: "What time does ~?", ja: "〜は何時に…しますか？", ex: "What time does the bus come?" }
+        ]
       }
     ];
 
-    const vocabList = [
-      { en: "be from ~", ja: "〜出身である", ex: "He is from Osaka." },
-      { en: "like ~ing", ja: "〜することが好きだ", ex: "He likes singing." },
-      { en: "every day", ja: "毎日", ex: "I practice every day." },
-      { en: "after school", ja: "放課後に", ex: "We meet after school." },
-      { en: "on weekends", ja: "週末には", ex: "On weekends, I read books." },
-      { en: "want to ~", ja: "〜したい", ex: "He wants to sing with us." },
-      { en: "don't be late", ja: "遅れないで", ex: "Please don't be late." },
-      { en: "let's ~", ja: "〜しよう", ex: "Let's make a great concert!" }
-    ];
-
     const state = {
-      answers: {},
-      rate: 1.0,
+      stageIdx: 0,
+      answersByStage: [{}, {}, {}],
+      masteredByStage: [new Set(), new Set(), new Set()],
       vocabMask: false,
-      mastered: new Set()
+      rate: 1.0
     };
 
-    function syncRate(val) {
-      state.rate = parseFloat(val);
-      document.getElementById("rateSelectTop").value = val;
-      document.getElementById("rateSelectBottom").value = val;
+    function curStage() { return stages[state.stageIdx]; }
+    function curAnswers() { return state.answersByStage[state.stageIdx]; }
+    function curMastered() { return state.masteredByStage[state.stageIdx]; }
+
+    function isStageDone(idx) {
+      return Object.keys(stages[idx].questions).length === Object.keys(state.answersByStage[idx]).length;
+    }
+
+    function selectStage(idx) {
+      stopSpeech();
+      state.stageIdx = idx;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderStageNav() {
+      const nav = document.getElementById("stageNav");
+      nav.innerHTML = stages.map((st, idx) => {
+        const active = idx === state.stageIdx ? "active" : "";
+        const done = isStageDone(idx);
+        return `
+          <button class="stage-tab ${active}" onclick="selectStage(${idx})">
+            <div class="s-label">
+              <span>${st.label}</span>
+              ${done ? '<span class="done-pill">完了</span>' : ''}
+            </div>
+            <div class="s-title">${st.title}</div>
+            <div class="s-meta">${st.meta}</div>
+          </button>`;
+      }).join("");
     }
 
     function renderPassage() {
-      const el = document.getElementById("passage");
-      el.innerHTML = sentences
+      const st = curStage();
+      document.getElementById("passageHeading").textContent = `1. ${st.label}：${st.title}`;
+      document.getElementById("passage").innerHTML = st.sentences
         .map((s, i) => `<span class="sent" id="sent-${i}" onclick="playFrom(${i})">${s}</span>`)
         .join(" ");
+      document.getElementById("passageNotes").innerHTML = st.notes;
     }
 
     function renderQuestions() {
+      const st = curStage();
+      const ansMap = curAnswers();
       const root = document.getElementById("questions");
-      root.innerHTML = questions.map(q => {
-        const res = state.answers[q.id];
+      root.innerHTML = st.questions.map(q => {
+        const res = ansMap[q.id];
         let body = q.stem ? `<div class="q-stem">${q.stem}</div>` : "";
         if (q.type === "choice") {
           body += `<div class="choices">` + q.choices.map((c, idx) => {
@@ -509,46 +720,62 @@
             <div class="feedback ${fbClass}" id="fb-${q.id}">${fbText}</div>
           </div>`;
       }).join("");
-      updateScore();
+      updateScoreAndNext();
+    }
+
+    function updateScoreAndNext() {
+      const st = curStage();
+      const ansMap = curAnswers();
+      const answered = Object.keys(ansMap).length;
+      const correct = Object.values(ansMap).filter(x => x.ok).length;
+      document.getElementById("scoreText").textContent =
+        `解答状況：${answered} / ${st.questions.length} 問完了（正解：${correct}）`;
+
+      const nextBox = document.getElementById("nextStageContainer");
+      if (answered >= st.questions.length) {
+        if (state.stageIdx < stages.length - 1) {
+          const nxt = stages[state.stageIdx + 1];
+          nextBox.innerHTML = `
+            <div class="next-stage-box">
+              <div><strong>${st.label} 完了！</strong> 構文解説・音声・語彙を確認して次へ進みましょう。</div>
+              <button class="action next-btn" onclick="selectStage(${state.stageIdx + 1})">次の問題（${nxt.label}）へ →</button>
+            </div>`;
+        } else {
+          nextBox.innerHTML = `
+            <div class="next-stage-box">
+              <div><strong>全3つの長文を完走しました！</strong> お疲れさまでした。</div>
+              <button class="action secondary" onclick="selectStage(0)">STEP 1 からもう一度</button>
+            </div>`;
+        }
+        unlockPostSections();
+      } else {
+        nextBox.innerHTML = "";
+      }
+      renderStageNav();
     }
 
     function checkChoice(id, idx) {
-      const q = questions.find(x => x.id === id);
-      state.answers[id] = { raw: idx, ok: idx === q.answer };
+      const q = curStage().questions.find(x => x.id === id);
+      curAnswers()[id] = { raw: idx, ok: idx === q.answer };
       renderQuestions();
-      checkUnlock();
     }
 
     function checkWrite(id) {
-      const q = questions.find(x => x.id === id);
-      const inputEl = document.getElementById(`input-${id}`);
-      const rawDisplay = (inputEl.value || "").trim();
+      const q = curStage().questions.find(x => x.id === id);
+      const rawDisplay = (document.getElementById(`input-${id}`).value || "").trim();
       const normalized = rawDisplay.toLowerCase().replace(/[.,!?]+$/g, "").replace(/\s+/g, " ");
       const ok = q.accept.includes(normalized);
-      state.answers[id] = { raw: rawDisplay, ok };
+      curAnswers()[id] = { raw: rawDisplay, ok };
       renderQuestions();
-      checkUnlock();
-    }
-
-    function updateScore() {
-      const answered = Object.keys(state.answers).length;
-      const correct = Object.values(state.answers).filter(x => x.ok).length;
-      document.getElementById("scoreText").textContent =
-        `解答状況：${answered} / ${questions.length} 問完了（正解：${correct}）`;
-    }
-
-    function checkUnlock() {
-      if (Object.keys(state.answers).length >= questions.length) {
-        unlockPostSections();
-      }
     }
 
     function forceUnlock() { unlockPostSections(); }
 
     function unlockPostSections() {
+      const st = curStage();
       document.getElementById("syntaxLocked").style.display = "none";
       document.getElementById("syntaxContent").style.display = "block";
-      document.getElementById("syntaxContent").innerHTML = syntaxData.map(item => `
+      document.getElementById("syntaxContent").innerHTML = st.syntax.map(item => `
         <div class="syntax-box">
           <div class="syntax-en">${item.en}</div>
           <div class="syntax-tag">${item.tag}</div>
@@ -559,16 +786,27 @@
       document.getElementById("audioControls").style.display = "block";
     }
 
-    function resetQuiz() {
-      state.answers = {};
+    function lockPostSections() {
       document.getElementById("syntaxLocked").style.display = "block";
       document.getElementById("syntaxContent").style.display = "none";
       document.getElementById("audioLocked").style.display = "block";
       document.getElementById("audioControls").style.display = "none";
+    }
+
+    function resetCurrentStage() {
+      state.answersByStage[state.stageIdx] = {};
       stopSpeech();
+      lockPostSections();
       renderQuestions();
     }
 
+    function syncRate(val) {
+      state.rate = parseFloat(val);
+      document.getElementById("rateSelectTop").value = val;
+      document.getElementById("rateSelectBottom").value = val;
+    }
+
+    // 音声再生
     let currentIdx = 0;
     let isPlaying = false;
 
@@ -593,7 +831,8 @@
     }
 
     function speakNext() {
-      if (!isPlaying || currentIdx >= sentences.length) {
+      const sents = curStage().sentences;
+      if (!isPlaying || currentIdx >= sents.length) {
         stopSpeech();
         return;
       }
@@ -603,7 +842,7 @@
         target.classList.add("active");
         target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      const utter = new SpeechSynthesisUtterance(sentences[currentIdx]);
+      const utter = new SpeechSynthesisUtterance(sents[currentIdx]);
       utter.lang = "en-US";
       utter.rate = state.rate;
       utter.onend = () => { currentIdx++; speakNext(); };
@@ -635,8 +874,9 @@
 
     function toggleMaster(i, ev) {
       ev.stopPropagation();
-      if (state.mastered.has(i)) state.mastered.delete(i);
-      else state.mastered.add(i);
+      const m = curMastered();
+      if (m.has(i)) m.delete(i);
+      else m.add(i);
       renderVocab();
     }
 
@@ -646,9 +886,10 @@
     }
 
     function renderVocab() {
-      const grid = document.getElementById("vocabGrid");
-      grid.innerHTML = vocabList.map((v, i) => {
-        const mastered = state.mastered.has(i);
+      const list = curStage().vocab;
+      const m = curMastered();
+      document.getElementById("vocabGrid").innerHTML = list.map((v, i) => {
+        const mastered = m.has(i);
         const showJa = !state.vocabMask;
         return `
           <div class="vocab-card ${mastered ? "mastered" : ""}" onclick="toggleAllVocab()">
@@ -662,12 +903,19 @@
           </div>`;
       }).join("");
       document.getElementById("vocabProgress").textContent =
-        `暗記済み：${state.mastered.size} / ${vocabList.length}`;
+        `暗記済み：${m.size} / ${list.length}`;
     }
 
-    renderPassage();
-    renderQuestions();
-    renderVocab();
+    function renderAll() {
+      renderStageNav();
+      renderPassage();
+      if (isStageDone(state.stageIdx)) unlockPostSections();
+      else lockPostSections();
+      renderQuestions();
+      renderVocab();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
