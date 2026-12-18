@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中1英語 読解長文トレーニング（Here We Go! Unit 1〜6 範囲）</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ng: #b91c1c;
+      --ng-bg: #fef2f2;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      border-left: 5px solid var(--primary);
+      padding-left: 10px;
+    }
+    .passage {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      background: #fafcff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .sent:hover { background: #e0f2fe; }
+    .sent.active {
+      background: #fef08a;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+    .notes {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .q-title { font-weight: 700; margin-bottom: 8px; }
+    .choices { display: grid; gap: 8px; margin: 10px 0; }
+    .choice-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: all 0.15s;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected { border-color: var(--primary); background: #dbeafe; font-weight: 700; }
+    .write-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+    button.action {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    button.action.secondary { background: #475569; }
+    button.action.teal { background: var(--accent); }
+    button.action:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.93rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid #86efac; color: var(--ok); }
+    .feedback.ng { background: var(--ng-bg); border: 1px solid #fca5a5; color: var(--ng); }
+    .feedback .exp { color: var(--ink); margin-top: 6px; }
+    .locked-note {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+    }
+    .syntax-box {
+      border-bottom: 1px dashed var(--border);
+      padding: 12px 0;
+    }
+    .syntax-box:last-child { border-bottom: none; }
+    .syntax-en { font-weight: 700; color: #0f172a; }
+    .syntax-tag { font-size: 0.88rem; color: var(--accent); margin: 4px 0; }
+    .syntax-ja { font-size: 0.95rem; color: #334155; }
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .vocab-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .vocab-card.mastered { background: var(--ok-bg); border-color: #86efac; }
+    .vocab-en { font-weight: 700; font-size: 1.05rem; color: #1e3a8a; }
+    .vocab-ja { font-size: 0.94rem; margin-top: 4px; }
+    .vocab-ex { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+    .vocab-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+    }
+    .score-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>中1英語 読解長文トレーニング</h1>
+      <p>『Here We Go!』年間計画 26ページ目まで（Unit 1〜6 中心）・ジョイフルワーク連携</p>
+      <div class="badge-row">
+        <span class="badge">3単現の -s / -es</span>
+        <span class="badge">like ~ing / want to ~</span>
+        <span class="badge">can / Let's / Don't</span>
+        <span class="badge">疑問詞・頻度チャンク</span>
+      </div>
+    </header>
+
+    <!-- 1. 長文本文 -->
+    <section class="card">
+      <h2>1. 読解長文：Our New Music Club Member</h2>
+      <div class="passage" id="passage"></div>
+      <div class="notes">
+        ※注：<code>practice</code> 練習する <code>song</code> 歌 <code>concert</code> コンサート<br />
+        ※文をタップすると、その文から音声再生できます。
+      </div>
+    </section>
+
+    <!-- 2. 読解問題（1問ごとに解答・解説） -->
+    <section class="card">
+      <h2>2. 読解問題（タップ・書き込みで1問ごとに確認）</h2>
+      <div class="score-box">
+        <span id="scoreText">解答状況：0 / 5 問完了（正解：0）</span>
+        <button class="action secondary" onclick="resetQuiz()">やり直す</button>
+      </div>
+      <div id="questions"></div>
+    </section>
+
+    <!-- 3. 構文解説＆日本語訳（問題終了後に解放） -->
+    <section class="card" id="postSection">
+      <h2>3. 構文解説＆日本語訳</h2>
+      <div id="syntaxLocked" class="locked-note">
+        全5問に解答すると、構文解説と日本語訳が表示されます。（急ぐ場合は
+        <button class="mini-btn" onclick="forceUnlock()">今すぐ表示する</button>）
+      </div>
+      <div id="syntaxContent" style="display:none;"></div>
+    </section>
+
+    <!-- 4. 全文音声再生 -->
+    <section class="card" id="audioSection">
+      <h2>4. 全文音声再生（シャドーイング・音読練習）</h2>
+      <div id="audioLocked" class="locked-note">
+        長文問題終了後に利用できます（上の「今すぐ表示する」からも解放可能）。
+      </div>
+      <div id="audioControls" style="display:none;">
+        <div class="audio-bar">
+          <button class="action teal" id="playBtn" onclick="playAll()">▶ 全文再生</button>
+          <button class="action secondary" onclick="pauseSpeech()">⏸ 一時停止</button>
+          <button class="action secondary" onclick="stopSpeech()">⏹ 停止</button>
+          <label>速度：
+            <select id="rateSelect">
+              <option value="0.8">0.8x（ゆっくり）</option>
+              <option value="1.0" selected>1.0x（標準）</option>
+              <option value="1.15">1.15x（少し速め）</option>
+            </select>
+          </label>
+        </div>
+        <p class="notes" id="speechStatus">※ブラウザの音声合成（Web Speech API）を使用します。音が出ない場合は端末の音量・英語音声設定を確認してください。</p>
+      </div>
+    </section>
+
+    <!-- 5. 語彙・チャンク暗記 -->
+    <section class="card">
+      <h2>5. 語彙・チャンク暗記（タップで日英切替 / 覚えたらチェック）</h2>
+      <div class="score-box">
+        <span id="vocabProgress">暗記済み：0 / 8</span>
+        <button class="action secondary" onclick="toggleAllVocab()">日英表示を切替</button>
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const sentences = [
+      "Kenji is a new student in our music club.",
+      "He is from Osaka, and he likes singing and playing the guitar.",
+      "He practices the guitar every day after school.",
+      "Does he play the piano, too? No, he doesn't.",
+      "On weekends, he wants to sing with us in the music room.",
+      "Please don't be late, and let's make a great concert!"
+    ];
+
+    const syntaxData = [
+      {
+        en: "Kenji is a new student in our music club.",
+        tag: "[S] Kenji [V] is [C] a new student [場所] in our music club",
+        ja: "ケンジは私たちの音楽クラブの新入部員です。"
+      },
+      {
+        en: "He is from Osaka, and he likes singing and playing the guitar.",
+        tag: "be from ~（〜出身） / like + -ing（〜することが好き）",
+        ja: "彼は大阪出身で、歌うこととギターを弾くことが好きです。"
+      },
+      {
+        en: "He practices the guitar every day after school.",
+        tag: "3単現 practices / 楽器は the + 楽器名 / every day after school",
+        ja: "彼は放課後、毎日ギターを練習します。"
+      },
+      {
+        en: "Does he play the piano, too? No, he doesn't.",
+        tag: "3単現の疑問文 Does he play ~?（原形） / 否定応答 No, he doesn't.",
+        ja: "彼もピアノを弾きますか？ いいえ、弾きません。"
+      },
+      {
+        en: "On weekends, he wants to sing with us in the music room.",
+        tag: "on weekends（週末には） / want to + 動詞の原形（〜したい）",
+        ja: "週末には、彼は音楽室で私たちと一緒に歌いたがっています。"
+      },
+      {
+        en: "Please don't be late, and let's make a great concert!",
+        tag: "否定命令 Don't be late（遅れないで） / Let's + 原形（〜しよう）",
+        ja: "遅れないでくださいね。そして、すばらしいコンサートを作りましょう！"
+      }
+    ];
+
+    const questions = [
+      {
+        id: 1,
+        type: "choice",
+        q: "Q1. ケンジについて、本文の内容と合うものを選びなさい。",
+        choices: [
+          "ア 大阪出身で、ギターを弾くことが好き。",
+          "イ 福岡出身で、ピアノを毎日練習している。",
+          "ウ 音楽クラブの先生で、歌うことが嫌い。"
+        ],
+        answer: 0,
+        exp: "第2文に He is from Osaka, and he likes singing and playing the guitar. とあります。"
+      },
+      {
+        id: 2,
+        type: "choice",
+        q: "Q2. 空所に入る最も適切な語を選びなさい：Does Kenji (  ) the piano?",
+        choices: ["ア plays", "イ play", "ウ playing"],
+        answer: 1,
+        exp: "Does の後ろは動詞の原形 play を使います。3単現の -s は付けません。"
+      },
+      {
+        id: 3,
+        type: "write",
+        q: "Q3. ケンジは週末に何をしたいと言っていますか？本文のチャンクを使って英語で書きなさい（例：sing with us）。",
+        accept: ["sing with us", "to sing with us", "he wants to sing with us"],
+        exp: "wants to sing with us in the music room「音楽室で私たちと一緒に歌いたい」が根拠です。"
+      },
+      {
+        id: 4,
+        type: "choice",
+        q: "Q4. 「週末には」を表すチャンクとして正しいものを選びなさい。",
+        choices: ["ア in weekends", "イ at weekends", "ウ on weekends"],
+        answer: 2,
+        exp: "曜日や週末（weekends）には前置詞 on を使います（ジョイフルワーク頻出）。"
+      },
+      {
+        id: 5,
+        type: "write",
+        q: "Q5. 「遅れないでください」を表す本文中の表現を書きなさい。",
+        accept: ["please don't be late", "don't be late", "please do not be late"],
+        exp: "be動詞の否定命令文は Don't be + 形容詞 です。"
+      }
+    ];
+
+    const vocabList = [
+      { en: "be from ~", ja: "〜出身である", ex: "He is from Osaka." },
+      { en: "like ~ing", ja: "〜することが好きだ", ex: "He likes singing." },
+      { en: "every day", ja: "毎日", ex: "I practice every day." },
+      { en: "after school", ja: "放課後に", ex: "We meet after school." },
+      { en: "on weekends", ja: "週末には", ex: "On weekends, I read books." },
+      { en: "want to ~", ja: "〜したい", ex: "He wants to sing with us." },
+      { en: "don't be late", ja: "遅れないで", ex: "Please don't be late." },
+      { en: "let's ~", ja: "〜しよう", ex: "Let's make a great concert!" }
+    ];
+
+    const state = {
+      answers: {},
+      unlocked: false,
+      vocabMask: false,
+      mastered: new Set()
+    };
+
+    function renderPassage() {
+      const el = document.getElementById("passage");
+      el.innerHTML = sentences
+        .map((s, i) => `<span class="sent" id="sent-${i}" onclick="playFrom(${i})">${s}</span>`)
+        .join(" ");
+    }
+
+    function renderQuestions() {
+      const root = document.getElementById("questions");
+      root.innerHTML = questions.map(q => {
+        const res = state.answers[q.id];
+        let body = "";
+        if (q.type === "choice") {
+          body = `<div class="choices">` + q.choices.map((c, idx) => {
+            const sel = res && res.raw === idx ? "selected" : "";
+            return `<button class="choice-btn ${sel}" onclick="checkChoice(${q.id}, ${idx})">${c}</button>`;
+          }).join("") + `</div>`;
+        } else {
+          const val = res ? res.raw : "";
+          body = `
+            <div class="write-row">
+              <input type="text" id="input-${q.id}" value="${val}" placeholder="ここに英語を入力" />
+              <button class="action" onclick="checkWrite(${q.id})">判定・解説</button>
+            </div>`;
+        }
+        const fbClass = res ? (res.ok ? "show ok" : "show ng") : "";
+        const fbText = res
+          ? `<strong>${res.ok ? "正解！" : "要確認"}</strong><div class="exp">${q.exp}</div>`
+          : "";
+        return `
+          <div class="q-item">
+            <div class="q-title">${q.q}</div>
+            ${body}
+            <div class="feedback ${fbClass}" id="fb-${q.id}">${fbText}</div>
+          </div>`;
+      }).join("");
+      updateScore();
+    }
+
+    function checkChoice(id, idx) {
+      const q = questions.find(x => x.id === id);
+      state.answers[id] = { raw: idx, ok: idx === q.answer };
+      renderQuestions();
+      checkUnlock();
+    }
+
+    function checkWrite(id) {
+      const q = questions.find(x => x.id === id);
+      const raw = (document.getElementById(`input-${id}`).value || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const ok = q.accept.includes(raw);
+      state.answers[id] = { raw: document.getElementById(`input-${id}`).value, ok };
+      renderQuestions();
+      checkUnlock();
+    }
+
+    function updateScore() {
+      const answered = Object.keys(state.answers).length;
+      const correct = Object.values(state.answers).filter(x => x.ok).length;
+      document.getElementById("scoreText").textContent =
+        `解答状況：${answered} / ${questions.length} 問完了（正解：${correct}）`;
+    }
+
+    function checkUnlock() {
+      if (Object.keys(state.answers).length >= questions.length) {
+        unlockPostSections();
+      }
+    }
+
+    function forceUnlock() {
+      unlockPostSections();
+    }
+
+    function unlockPostSections() {
+      state.unlocked = true;
+      document.getElementById("syntaxLocked").style.display = "none";
+      document.getElementById("syntaxContent").style.display = "block";
+      document.getElementById("syntaxContent").innerHTML = syntaxData.map(item => `
+        <div class="syntax-box">
+          <div class="syntax-en">${item.en}</div>
+          <div class="syntax-tag">${item.tag}</div>
+          <div class="syntax-ja">${item.ja}</div>
+        </div>
+      `).join("");
+      document.getElementById("audioLocked").style.display = "none";
+      document.getElementById("audioControls").style.display = "block";
+    }
+
+    function resetQuiz() {
+      state.answers = {};
+      state.unlocked = false;
+      document.getElementById("syntaxLocked").style.display = "block";
+      document.getElementById("syntaxContent").style.display = "none";
+      document.getElementById("audioLocked").style.display = "block";
+      document.getElementById("audioControls").style.display = "none";
+      stopSpeech();
+      renderQuestions();
+    }
+
+    // 音声再生
+    let currentIdx = 0;
+    let isPlaying = false;
+
+    function clearHighlight() {
+      document.querySelectorAll(".sent").forEach(el => el.classList.remove("active"));
+    }
+
+    function playAll() {
+      playFrom(0);
+    }
+
+    function playFrom(idx) {
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("speechStatus").textContent = "このブラウザは音声再生に対応していません。";
+        return;
+      }
+      stopSpeech();
+      isPlaying = true;
+      currentIdx = idx;
+      speakNext();
+    }
+
+    function speakNext() {
+      if (!isPlaying || currentIdx >= sentences.length) {
+        stopSpeech();
+        return;
+      }
+      clearHighlight();
+      const target = document.getElementById(`sent-${currentIdx}`);
+      if (target) target.classList.add("active");
+
+      const utter = new SpeechSynthesisUtterance(sentences[currentIdx]);
+      utter.lang = "en-US";
+      utter.rate = parseFloat(document.getElementById("rateSelect").value || "1.0");
+      utter.onend = () => {
+        currentIdx++;
+        speakNext();
+      };
+      utter.onerror = () => stopSpeech();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function pauseSpeech() {
+      if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+      }
+    }
+
+    function stopSpeech() {
+      isPlaying = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlight();
+    }
+
+    function speakWord(text, ev) {
+      ev.stopPropagation();
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace("~", "something"));
+      u.lang = "en-US";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleMaster(i, ev) {
+      ev.stopPropagation();
+      if (state.mastered.has(i)) state.mastered.delete(i);
+      else state.mastered.add(i);
+      renderVocab();
+    }
+
+    function toggleAllVocab() {
+      state.vocabMask = !state.vocabMask;
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = vocabList.map((v, i) => {
+        const mastered = state.mastered.has(i);
+        const showJa = !state.vocabMask;
+        return `
+          <div class="vocab-card ${mastered ? "mastered" : ""}" onclick="toggleAllVocab()">
+            <div class="vocab-en">${v.en}</div>
+            <div class="vocab-ja">${showJa ? v.ja : "（タップで意味を表示）"}</div>
+            <div class="vocab-ex">${showJa ? v.ex : ""}</div>
+            <div class="vocab-foot">
+              <button class="mini-btn" onclick="speakWord('${v.en}', event)">🔊 発音</button>
+              <button class="mini-btn" onclick="toggleMaster(${i}, event)">${mastered ? "✓ 覚えた" : "未暗記"}</button>
+            </div>
+          </div>`;
+      }).join("");
+      document.getElementById("vocabProgress").textContent =
+        `暗記済み：${state.mastered.size} / ${vocabList.length}`;
+    }
+
+    renderPassage();
+    renderQuestions();
+    renderVocab();
+  </script>
+</body>
+</html>
